@@ -672,3 +672,37 @@ html, body { overflow-x: clip; }
   .formula { padding: 24px 20px; }
   .formula ul { margin-bottom: 16px; }
 }
+
+/* ==========================================================================
+   Nettoyage des tics visuels : plus de trait devant les sur-titres, plus de
+   petites capitales espacées, plus de carte « mise en avant » façon tarifs,
+   plus d'apparition en fondu sur chaque bloc.
+   ========================================================================== */
+.kicker,
+.dish-tag,
+.formula .when,
+.hero-facts dt,
+.hero-peek-title,
+.wine-table thead th {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.kicker { display: block; font-size: 1.3rem; color: var(--sage-700); margin-bottom: 6px; }
+.kicker::before { content: none; display: none; }
+.dish-tag { font-size: 1.05rem; color: var(--sage-700); }
+.formula .when { font-size: 1.1rem; color: var(--sage-700); margin-bottom: 8px; }
+.hero-facts dt { font-size: 1.05rem; color: var(--muted); }
+.hero-peek-title { font-size: 1.15rem; color: var(--sage-700); }
+.wine-table thead th { font-size: 1.05rem; color: var(--muted); }
+.footer-grid h4 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 500; text-transform: none; letter-spacing: 0; color: #f3e1d4; }
+.menu-cta .kicker { color: #e6bfa5; }
+
+/* Pas de fondu à l'apparition : le contenu est là tout de suite */
+.reveal, .reveal.is-visible { opacity: 1; transform: none; transition: none; }
+
+/* Piliers et étapes sans pastilles d'icônes */
+.pillars li { padding-top: var(--s-3); }
+.steps li { display: block; padding-left: var(--s-4); border-left: 2px solid var(--sage-200); }

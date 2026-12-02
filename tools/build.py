@@ -123,7 +123,7 @@ def header(page):
     return f"""<a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header" id="top">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Le Domaine Libanais — accueil">
+    <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
       {leaf_mark("h")}
       <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
     </a>
@@ -144,7 +144,7 @@ def footer():
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a class="brand" href="index.html" aria-label="Le Domaine Libanais — accueil">
+        <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
           {leaf_mark("f", color="#b9c5b2")}
           <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
         </a>
@@ -166,8 +166,8 @@ def footer():
       <div>
         <h4>Horaires</h4>
         <ul>
-          <li>Lundi – samedi</li>
-          <li>11h – 14h · 18h – 22h</li>
+          <li>Du lundi au samedi</li>
+          <li>11h à 14h et 18h à 22h</li>
           <li>Dimanche : fermé</li>
         </ul>
       </div>
@@ -274,7 +274,7 @@ def build_index():
         <ul><li>4 mezzes froides</li><li>3 paires de mezzes chaudes</li></ul>
         {price("35")}
       </article>
-      <article class="formula is-feature reveal">
+      <article class="formula reveal">
         <p class="when">À partager</p>
         <h3>Formule pour 4</h3>
         <ul><li>6 mezzes froides</li><li>6 paires de mezzes chaudes</li></ul>
@@ -294,7 +294,7 @@ def build_index():
       </article>"""
 
     html = head(
-        "Le Domaine Libanais — Restaurant & Traiteur libanais à Santeny",
+        "Le Domaine Libanais, restaurant et traiteur libanais à Santeny",
         "Restaurant et traiteur libanais à Santeny (94) : mezzes, grillades, chawarma et pâtisseries orientales. Sur place, à emporter ou en livraison. Du lundi au samedi.",
         "https://le-domaine-libanais.onrender.com/",
         extra,
@@ -303,15 +303,15 @@ def build_index():
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <p class="status-pill" data-open-status aria-live="polite">Lundi – samedi · 11h–14h · 18h–22h</p>
-        <h1>La table libanaise, <em>généreuse</em> et authentique.</h1>
+        <p class="status-pill" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</p>
+        <h1>La table libanaise, généreuse et authentique.</h1>
         <p class="hero-lead">Mezzes à partager, grillades au feu et douceurs à la pistache&nbsp;: un voyage aux couleurs de la Méditerranée, au cœur de Santeny.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="carte.html">{icon("menu")}Découvrir la carte</a>
           <a class="btn btn-ghost hero-phone" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
         </div>
         <div class="hero-peek">
-          <p class="hero-peek-title">À la carte <span aria-hidden="true">— faites glisser</span></p>
+          <p class="hero-peek-title">À la carte, faites glisser</p>
           <ul class="peek-list">
             {peek}
           </ul>
@@ -345,9 +345,9 @@ def build_index():
         <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
         <p>Au Domaine Libanais, il vous fait découvrir les traditions de la gastronomie libanaise à travers une carte évolutive qui mêle authenticité et originalité. Mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries parfumées à la fleur d'oranger : tout ce qui fait la générosité de la table libanaise.</p>
         <ul class="pillars">
-          <li>{icon("chef")}<strong>Savoir-faire</strong><span>Plus de 30 ans de cuisine, au Liban puis en France.</span></li>
-          <li>{icon("leaf")}<strong>Végétarien</strong><span>Une large part de la carte, signalée d'une feuille.</span></li>
-          <li>{icon("heart")}<strong>Accueil familial</strong><span>Une salle claire et chaleureuse, comme à la maison.</span></li>
+          <li><strong>Savoir-faire</strong><span>Plus de 30 ans de cuisine, au Liban puis en France.</span></li>
+          <li><strong>Végétarien</strong><span>Une large part de la carte, signalée d'une feuille.</span></li>
+          <li><strong>Accueil familial</strong><span>Une salle claire et chaleureuse, comme à la maison.</span></li>
         </ul>
       </div>
     </div>
@@ -358,10 +358,10 @@ def build_index():
       <div class="section-head section-head--split">
         <div>
           <p class="kicker">Nos incontournables</p>
-          <h2 id="signatures-titre">Ce que l'on vient chercher chez nous.</h2>
-          <p>Une sélection de la carte. Tout se partage, rien ne se refuse.</p>
+          <h2 id="signatures-titre">Les plats à goûter en premier.</h2>
+          <p>Quelques plats de la carte, à partager.</p>
         </div>
-        <a class="btn btn-ghost" href="carte.html">Toute la carte {icon("arrow")}</a>
+        <a class="btn btn-ghost" href="carte.html">Toute la carte</a>
       </div>
       <div class="dish-grid">
         {dishes}
@@ -386,7 +386,7 @@ def build_index():
     <div class="container">
       <div class="section-head">
         <p class="kicker">Formules</p>
-        <h2 id="formules-titre">À deux, à quatre, ou le temps d'un déjeuner.</h2>
+        <h2 id="formules-titre">Formules à partager et menus du midi.</h2>
       </div>
       <div class="formulas-grid">{formulas}
       </div>
@@ -401,9 +401,9 @@ def build_index():
         <h2 id="traiteur-titre">Vos événements, à la libanaise.</h2>
         <p>Anniversaire, repas de famille, fête d'entreprise, buffet&nbsp;: nous vous accompagnons pour composer un menu à votre goût, du plateau de mezzes au buffet complet.</p>
         <ol class="steps">
-          <li><span class="ico">{icon("chat")}</span><div><strong>Parlez-nous de votre projet</strong><span>Nombre d'invités, date, envies, budget.</span></div></li>
-          <li><span class="ico">{icon("utensils")}</span><div><strong>Nous composons votre menu</strong><span>Mezzes, grillades, desserts, sur mesure.</span></div></li>
-          <li><span class="ico">{icon("calendar")}</span><div><strong>Le jour J, on s'occupe de tout</strong><span>Nous préparons tout, vous profitez de vos invités.</span></div></li>
+          <li><div><strong>Parlez-nous de votre projet</strong><span>Nombre d'invités, date, envies, budget.</span></div></li>
+          <li><div><strong>Nous composons votre menu</strong><span>Mezzes, grillades, desserts, sur mesure.</span></div></li>
+          <li><div><strong>Le jour J, on s'occupe de tout</strong><span>Nous préparons tout, vous profitez de vos invités.</span></div></li>
         </ol>
         <div class="hero-actions" style="margin-bottom:0">
           <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
@@ -520,7 +520,7 @@ def build_carte():
         if s.get("lunch"):
             cards = []
             for m in LUNCH:
-                cls = "formula is-feature" if m.get("feature") else "formula"
+                cls = "formula"
                 veg = " data-veg" if m.get("veg") else ""
                 lis = "".join(f"<li>{escape(x)}</li>" for x in m["items"])
                 cards.append(f'<article class="{cls} reveal"{veg}><p class="when">Menu midi</p><h3>{m["title"]}</h3><ul>{lis}</ul>{price(m["price"])}</article>')
@@ -561,7 +561,7 @@ def build_carte():
     </section>""")
 
     html = head(
-        "La carte — Le Domaine Libanais, Santeny",
+        "La carte du Domaine Libanais à Santeny",
         "La carte du Domaine Libanais à Santeny : mezzes froides et chaudes, sandwichs, assiettes, grillades, menus midi, desserts orientaux et vins libanais.",
         "https://le-domaine-libanais.onrender.com/carte.html",
     ) + '<body class="page-carte">\n' + header("carte") + f"""
@@ -570,7 +570,7 @@ def build_carte():
     <div class="container menu-hero-grid">
       <div>
         <p class="kicker">La carte</p>
-        <h1>Mezzes, grillades <em style="color:var(--sage-700)">&amp;</em> douceurs.</h1>
+        <h1>Mezzes, grillades et douceurs.</h1>
         <p>Une carte évolutive qui mêle authenticité et originalité. Sur place, à emporter ou en livraison. Prix nets en euros.</p>
       </div>
       <div class="menu-hero-actions">
@@ -607,7 +607,7 @@ def build_credits():
         lis.append(f"""<li>{img(f"assets/img/plats/{c['name']}.webp", "", 72, 72)}
           <div><strong>{escape(c['title'])}</strong><br>{escape(c['artist'])} · {escape(c['license'])}<br>
           <a href="{escape(c['page'])}" target="_blank" rel="noopener">Source Wikimedia Commons</a></div></li>""")
-    html = head("Crédits photos — Le Domaine Libanais", "Crédits et licences des photographies utilisées sur le site.", "https://le-domaine-libanais.onrender.com/credits.html") + "<body>\n" + header("credits") + f"""
+    html = head("Crédits photos du Domaine Libanais", "Crédits et licences des photographies utilisées sur le site.", "https://le-domaine-libanais.onrender.com/credits.html") + "<body>\n" + header("credits") + f"""
 <main id="contenu" class="section">
   <div class="container">
     <div class="section-head">

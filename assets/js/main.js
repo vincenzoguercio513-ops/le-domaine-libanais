@@ -1,4 +1,4 @@
-/* Le Domaine Libanais — interactions légères, sans dépendance */
+/* Le Domaine Libanais : interactions légères, sans dépendance */
 (function () {
   'use strict';
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

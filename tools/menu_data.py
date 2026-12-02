@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Données de la carte — Le Domaine Libanais (source : carte PDF officielle).
+"""Données de la carte du Domaine Libanais (source : carte PDF officielle).
 
 Chaque plat : (nom, description, prix, options)
 options : veg=True (végétarien), qty="2 pièces", img="nom-image" (assets/img/plats/<img>.webp)
@@ -13,7 +13,7 @@ SECTIONS = [
     {
         "id": "mezzes-froides",
         "title": "Mezzes froides",
-        "intro": "Le cœur de la table libanaise : à partager, à picorer, à recommencer.",
+        "intro": "Le cœur de la table libanaise, à partager.",
         "featured": [("Hommos", "houmous"), ("Taboulé", "taboule"), ("Moutabal batenjen", "moutabal")],
         "items": [
             d("Taboulé", "Salade de persil, tomate, blé concassé, oignon, jus de citron, huile d'olive", "6", veg=True, img="taboule"),
@@ -34,7 +34,7 @@ SECTIONS = [
     {
         "id": "mezzes-chaudes",
         "title": "Mezzes chaudes",
-        "intro": "Croustillants, dorés, servis par deux — à commander par paires.",
+        "intro": "Croustillants et dorés, servis par deux.",
         "featured": [("Kébbé boulette", "kebbe"), ("Falafel", "falafel"), ("Fatayer", "fatayer")],
         "items": [
             d("Kébbé boulette", "Boulette de boulgour farcie au bœuf, oignon, pignons", "4,5", qty="2 pièces", img="kebbe"),
