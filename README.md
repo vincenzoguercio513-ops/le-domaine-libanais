@@ -1,6 +1,6 @@
 # Le Domaine Libanais — site vitrine
 
-Site statique (HTML / CSS / JS sans dépendance) du restaurant & traiteur libanais **Le Domaine Libanais**, 13 rue du Rocher, 94440 Santeny.
+Site statique (HTML / CSS / JS sans dépendance, palette « terre cuite » par défaut, version vert sauge via `?theme=sauge`) du restaurant & traiteur libanais **Le Domaine Libanais**, 13 rue du Rocher, 94440 Santeny.
 
 ## Pages
 

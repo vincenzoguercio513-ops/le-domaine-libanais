@@ -86,18 +86,18 @@ NAV = [
 ]
 
 
-THEME_JS = "<script>(function(d){d.classList.replace('no-js','js');try{var q=new URLSearchParams(location.search).get('theme');if(q){q==='sauge'?localStorage.removeItem('ld-theme'):localStorage.setItem('ld-theme',q);}var t=localStorage.getItem('ld-theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>"
+THEME_JS = "<script>(function(d){d.classList.replace('no-js','js');try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('ld-theme',q);var t=localStorage.getItem('ld-theme');if(t==='sauge')d.removeAttribute('data-theme');else if(t)d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>"
 
 
 def head(title, desc, canonical, extra=""):
     return f"""<!doctype html>
-<html lang="fr" class="no-js">
+<html lang="fr" class="no-js" data-theme="terracotta">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#f6f2ea">
+<meta name="theme-color" content="#f7f0e6">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="{escape(title)}">
