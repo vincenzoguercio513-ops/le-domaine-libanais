@@ -586,3 +586,89 @@ body.veg-only .menu-section.no-veg { display: none; }
 .map-consent p { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
 .map-consent .btn { min-height: 44px; padding: 10px 20px; font-size: .9375rem; }
 .map-link { font-size: .9375rem; color: var(--sage-700); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ==========================================================================
+   Mobile : arrivée sur le site (image d'abord, plats à faire glisser)
+   ========================================================================== */
+.hero-peek { display: none; }
+
+@media (max-width: 900px) {
+  .hero { padding: 12px 0 40px; }
+  .hero-grid { display: flex; flex-direction: column; gap: 22px; }
+  .hero-visual { order: -1; width: 100%; }
+  .hero-visual .arch { max-width: none; width: 100%; aspect-ratio: auto; height: min(46svh, 420px); border-radius: 200px 200px var(--radius-lg) var(--radius-lg); }
+  .hero-badge { left: 12px; bottom: 12px; padding: 10px 14px; gap: 10px; border-radius: 12px; }
+  .hero-badge strong { font-size: 1.75rem; }
+  .hero-badge span { font-size: .8125rem; }
+  .status-pill { margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(2.25rem, 10.5vw, 3.25rem); margin-bottom: 10px; }
+  .hero-lead { font-size: 1rem; margin-bottom: 18px; max-width: none; }
+  .hero-actions { margin-bottom: 0; }
+  .hero-actions .btn-primary { flex: 1; }
+  .hero-phone { display: none; }          /* « Appeler » est déjà dans la barre du bas */
+  .hero-facts { display: none; }
+
+  /* Bandeau de plats à faire glisser, qui dépasse du bord pour inviter au geste */
+  .hero-peek { display: block; margin: 26px -20px 0; }
+  .hero-peek-title { padding: 0 20px; margin: 0 0 10px; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--sage-600); }
+  .hero-peek-title span { font-weight: 500; letter-spacing: .02em; text-transform: none; color: var(--muted); }
+  .peek-list {
+    list-style: none; margin: 0; padding: 0 20px 6px; display: flex; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .peek-list::-webkit-scrollbar { display: none; }
+  .peek-list li { flex: 0 0 auto; scroll-snap-align: start; }
+  .peek-list a {
+    display: grid; grid-template-columns: 56px auto; grid-template-rows: auto auto; column-gap: 12px; align-items: center;
+    padding: 8px 16px 8px 8px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line);
+    text-decoration: none; color: var(--ink); min-height: 72px;
+  }
+  .peek-list img { grid-row: 1 / 3; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+  .peek-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; line-height: 1.1; white-space: nowrap; align-self: end; }
+  .peek-list .price { font-size: 1.05rem; align-self: start; }
+
+  /* Sections plus compactes */
+  .section { padding: 64px 0; }
+  .section-head { margin-bottom: 28px; }
+  .tile-band { height: 20px; background-size: 20px 20px; }
+}
+
+@media (max-width: 640px) {
+  /* Plats signatures et formules : carrousels à faire glisser plutôt qu'une longue colonne */
+  .dish-grid, .formulas-grid {
+    display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    margin: 0 -20px; padding: 4px 20px 12px; scroll-padding-left: 20px;
+  }
+  .dish-grid::-webkit-scrollbar, .formulas-grid::-webkit-scrollbar { display: none; }
+  .dish-card, .dish-card.is-wide { flex: 0 0 82%; scroll-snap-align: start; }
+  .dish-card.is-wide .dish-body h3 { font-size: 1.6rem; }
+  .dish-card.is-wide .price { font-size: 1.5rem; }
+  .formula { flex: 0 0 78%; scroll-snap-align: start; }
+  .section-head--split .btn { display: none; }
+  .about-media { margin-bottom: 28px; }
+  .catering-media { display: none; }
+  .services { gap: 14px 22px; }
+}
+@media (max-width: 900px) {
+  .hero-grid > * { min-width: 0; width: 100%; }
+}
+@media (max-width: 900px) {
+  .hero-visual .arch { height: min(36svh, 330px); }
+  .hero-grid { gap: 18px; }
+  .hero h1 { font-size: clamp(2.1rem, 9.6vw, 3rem); }
+  .hero-lead { margin-bottom: 0; }
+  .hero-actions { display: none; }          /* « Appeler » et « La carte » restent dans la barre du bas */
+  .hero-peek { margin-top: 18px; }
+  .status-pill { position: absolute; top: 14px; right: 14px; margin: 0; z-index: 2; box-shadow: var(--shadow); }
+  .hero-copy { position: static; }
+  .hero-grid { position: relative; }
+}
+/* Le menu mobile fermé est hors écran : il ne doit jamais élargir la page */
+html, body { overflow-x: clip; }
+@media (max-width: 900px) {
+  .main-nav { transform: translateY(-8px); opacity: 0; transition: opacity .25s var(--ease-out), transform .25s var(--ease-out), visibility 0s linear .25s; }
+  .main-nav.is-open { transform: none; opacity: 1; transition: opacity .25s var(--ease-out), transform .25s var(--ease-out); }
+  .formula { padding: 24px 20px; }
+  .formula ul { margin-bottom: 16px; }
+}

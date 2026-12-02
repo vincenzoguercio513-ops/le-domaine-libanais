@@ -198,7 +198,7 @@ def footer():
 
 
 def img(src, alt, w, h, cls="", eager=False):
-    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    loading = ('loading="eager"' if eager == "soon" else 'fetchpriority="high"') if eager else 'loading="lazy"'
     c = f' class="{cls}"' if cls else ""
     return f'<img{c} src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" {loading} decoding="async">'
 
@@ -249,6 +249,13 @@ def build_index():
             <div class="dish-meta"><span class="visually-hidden">Prix</span>{price(it["price"])}</div>
           </div>
         </a>"""
+
+    peek_items = [("Hommos", "houmous"), ("Taboulé", "taboule"), ("Kébbé boulette", "kebbe"),
+                  ("Falafel", "falafel"), ("Assiette du Domaine*", "brochettes"), ("Knéfé", "knefe"), ("Baklawa", "baklawa")]
+    peek = "\n            ".join(
+        f'<li><a href="carte.html">{img(f"assets/img/plats/{im}.webp", "", 800, 600, eager="soon")}'
+        f'<span class="peek-name">{escape(n.rstrip("*"))}</span>{price(find_item(n)["price"])}</a></li>'
+        for n, im in peek_items)
 
     dishes = "\n".join([
         card("Hommos", "houmous", "Mezze froide", wide=True, alt="Hommos nappé d'huile d'olive, persil et paprika"),
@@ -301,7 +308,13 @@ def build_index():
         <p class="hero-lead">Mezzes à partager, grillades au feu et douceurs à la pistache&nbsp;: un voyage aux couleurs de la Méditerranée, au cœur de Santeny.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="carte.html">{icon("menu")}Découvrir la carte</a>
-          <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+          <a class="btn btn-ghost hero-phone" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+        </div>
+        <div class="hero-peek">
+          <p class="hero-peek-title">À la carte <span aria-hidden="true">— faites glisser</span></p>
+          <ul class="peek-list">
+            {peek}
+          </ul>
         </div>
         <dl class="hero-facts">
           <div><dt>Le chef</dt><dd>30 ans de métier</dd></div>
