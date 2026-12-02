@@ -82,6 +82,23 @@
     row.querySelector('th').insertAdjacentHTML('beforeend', ' <span class="visually-hidden">(aujourd’hui)</span>');
   }
 
+  /* ---- Plan : chargé uniquement après accord explicite du visiteur ----
+     Aucun contenu tiers n'est chargé avant le clic ; l'accord vaut pour
+     cette page seulement et n'est pas mémorisé. */
+  document.querySelectorAll('[data-map]').forEach(function (box) {
+    var btn = box.querySelector('[data-map-accept]');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.title = 'Plan d’accès au Domaine Libanais, Santeny';
+      frame.src = box.getAttribute('data-src');
+      frame.referrerPolicy = 'no-referrer';
+      box.innerHTML = '';
+      box.appendChild(frame);
+      frame.focus();
+    });
+  });
+
   /* ---- Page carte : rubrique active ---- */
   var catLinks = Array.prototype.slice.call(document.querySelectorAll('.cat-nav a'));
   if (catLinks.length && 'IntersectionObserver' in window) {

@@ -105,9 +105,7 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:image" content="assets/img/site/hero-mezzes.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 {THEME_JS}
 {extra}
@@ -185,7 +183,7 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Le Domaine Libanais · Santeny</span>
-      <a href="credits.html">Crédits photos</a>
+      <span><a href="credits.html#confidentialite">Cookies et confidentialité</a> · <a href="credits.html">Crédits photos</a></span>
     </div>
   </div>
 </footer>
@@ -443,9 +441,14 @@ def build_index():
             <li><a href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a></li>
             <li><a href="mailto:{SITE['email']}">{icon("mail")}<span>{SITE['email']}</span></a></li>
           </ul>
-          <div class="map-frame">
-            <iframe title="Plan d'accès au Domaine Libanais, Santeny" loading="lazy"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739"></iframe>
+          <div class="map-frame" data-map
+            data-src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739">
+            <div class="map-consent">
+              {icon("pin")}
+              <p><strong>Plan interactif</strong><br>Le plan est fourni par OpenStreetMap, un service externe qui recevra votre adresse IP. Il ne s'affiche qu'avec votre accord.</p>
+              <button class="btn btn-primary" type="button" data-map-accept>Accepter et afficher le plan</button>
+              <a class="map-link" href="{SITE['maps']}" target="_blank" rel="noopener">Ou ouvrir l'itinéraire dans Google Maps</a>
+            </div>
           </div>
         </div>
       </div>
@@ -602,6 +605,10 @@ def build_credits():
     <ul class="credits-list">
       {"".join(lis)}
     </ul>
+    <div class="section-head" id="confidentialite" style="margin-top:64px">
+      <h2>Cookies et confidentialité</h2>
+      <p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience. Les polices sont hébergées sur le site lui-même. Le plan interactif de la page d'accueil est fourni par OpenStreetMap : il ne se charge que si vous cliquez sur « Accepter et afficher le plan », et cet accord ne vaut que pour la page affichée. Le lien « Itinéraire » ouvre Google Maps dans un nouvel onglet, soumis à la politique de Google.</p>
+    </div>
   </div>
 </main>
 """ + footer()

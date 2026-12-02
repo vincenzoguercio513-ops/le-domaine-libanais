@@ -577,3 +577,12 @@ body.veg-only .menu-section.no-veg { display: none; }
 [data-theme="terracotta"] .status-pill.is-closed { background: #f6e0d6; color: #9a3b28; }
 [data-theme="terracotta"] .status-pill.is-closed::before { background: #9a3b28; }
 [data-theme="terracotta"] .veg-badge { background: var(--sumac-soft); color: var(--sumac); }
+
+/* Plan : écran d'accord avant tout chargement tiers */
+.map-frame { aspect-ratio: auto; min-height: 260px; display: flex; }
+.map-frame iframe { min-height: 260px; }
+.map-consent { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 12px; padding: 24px; background: var(--sage-100); color: var(--ink); }
+.map-consent > svg { width: 28px; height: 28px; color: var(--sage-700); }
+.map-consent p { margin: 0; font-size: .9375rem; line-height: 1.5; color: var(--ink-soft); }
+.map-consent .btn { min-height: 44px; padding: 10px 20px; font-size: .9375rem; }
+.map-link { font-size: .9375rem; color: var(--sage-700); text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }

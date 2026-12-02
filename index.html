@@ -13,9 +13,7 @@
 <meta property="og:image" content="assets/img/site/hero-mezzes.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/style.css">
 <script>(function(d){d.classList.replace('no-js','js');try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('ld-theme',q);var t=localStorage.getItem('ld-theme');if(t==='sauge')d.removeAttribute('data-theme');else if(t)d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Le Domaine Libanais", "image": "assets/img/site/hero-mezzes.webp", "servesCuisine": ["Libanaise", "Méditerranéenne"], "priceRange": "€€", "telephone": "+33182380106", "email": "ledomainelibanais@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "13 rue du Rocher, Centre commercial du Domaine", "postalCode": "94440", "addressLocality": "Santeny", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.7274, "longitude": 2.5739}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:00"}], "hasMenu": "carte.html", "sameAs": ["https://www.facebook.com/domainelibanais", "https://www.instagram.com/ledomainelibanais/"]}</script>
@@ -273,9 +271,14 @@
             <li><a href="tel:+33182380106"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>01 82 38 01 06</span></a></li>
             <li><a href="mailto:ledomainelibanais@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>ledomainelibanais@gmail.com</span></a></li>
           </ul>
-          <div class="map-frame">
-            <iframe title="Plan d'accès au Domaine Libanais, Santeny" loading="lazy"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739"></iframe>
+          <div class="map-frame" data-map
+            data-src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739">
+            <div class="map-consent">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p><strong>Plan interactif</strong><br>Le plan est fourni par OpenStreetMap, un service externe qui recevra votre adresse IP. Il ne s'affiche qu'avec votre accord.</p>
+              <button class="btn btn-primary" type="button" data-map-accept>Accepter et afficher le plan</button>
+              <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Le+Domaine+Libanais+13+rue+du+Rocher+94440+Santeny" target="_blank" rel="noopener">Ou ouvrir l'itinéraire dans Google Maps</a>
+            </div>
           </div>
         </div>
       </div>
@@ -333,7 +336,7 @@
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Le Domaine Libanais · Santeny</span>
-      <a href="credits.html">Crédits photos</a>
+      <span><a href="credits.html#confidentialite">Cookies et confidentialité</a> · <a href="credits.html">Crédits photos</a></span>
     </div>
   </div>
 </footer>
