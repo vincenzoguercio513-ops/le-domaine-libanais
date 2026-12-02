@@ -536,3 +536,44 @@ body.veg-only .menu-section.no-veg { display: none; }
   .menu-item.has-thumb { grid-template-columns: 60px 1fr; gap: var(--s-3); }
   .menu-item .thumb { width: 60px; height: 60px; }
 }
+
+/* ==========================================================================
+   Thème alternatif « Terre cuite » — même style, palette chaude
+   Activé par <html data-theme="terracotta"> (?theme=terracotta dans l'URL)
+   ========================================================================== */
+[data-theme="terracotta"] {
+  --cream: #f7f0e6;
+  --paper: #fcf8f2;
+  --ink: #2a211c;
+  --ink-soft: #4a3a31;
+  --muted: #6b5a4f;
+  --line: #e4d6c6;
+  --sage-100: #f2e2d4;
+  --sage-200: #e6bfa5;
+  --sage-400: #c0835f;
+  --sage-600: #9a4c2c;
+  --sage-700: #8a3f22;
+  --sage-900: #3b2016;
+  --sumac: #5f6b3a;          /* l'accent devient olive pour contraster */
+  --sumac-soft: #e9ebd9;
+  --shadow: 0 1px 2px rgba(42, 33, 28, .06), 0 8px 24px -12px rgba(42, 33, 28, .2);
+  --shadow-lg: 0 30px 60px -30px rgba(42, 33, 28, .38);
+}
+[data-theme="terracotta"] body { background: var(--cream); }
+[data-theme="terracotta"] .site-header::before,
+[data-theme="terracotta"] .menu-toolbar { background: rgba(247, 240, 230, .92); }
+[data-theme="terracotta"] .mobile-bar { background: rgba(252, 248, 242, .97); }
+[data-theme="terracotta"] .brand-mark path { fill: var(--sage-400); }
+[data-theme="terracotta"] .site-footer .brand-mark path { fill: var(--sage-200); }
+[data-theme="terracotta"] .tile-band { background-image: url("../img/tile-terracotta.svg"); }
+[data-theme="terracotta"] .menu-cta,
+[data-theme="terracotta"] .site-footer { color: #ead8cb; }
+[data-theme="terracotta"] .menu-cta p { color: #e3cbbb; }
+[data-theme="terracotta"] .site-footer a { color: #fbefe6; }
+[data-theme="terracotta"] .formula.is-feature ul { color: #f6e3d6; }
+[data-theme="terracotta"] .footer-bottom { color: #c9ab98; }
+[data-theme="terracotta"] .status-pill:not(.is-closed) { background: var(--sumac-soft); color: var(--sumac); }
+[data-theme="terracotta"] .status-pill:not(.is-closed)::before { background: var(--sumac); }
+[data-theme="terracotta"] .status-pill.is-closed { background: #f6e0d6; color: #9a3b28; }
+[data-theme="terracotta"] .status-pill.is-closed::before { background: #9a3b28; }
+[data-theme="terracotta"] .veg-badge { background: var(--sumac-soft); color: var(--sumac); }

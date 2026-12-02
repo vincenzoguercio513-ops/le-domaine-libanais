@@ -86,6 +86,9 @@ NAV = [
 ]
 
 
+THEME_JS = "<script>(function(d){d.classList.replace('no-js','js');try{var q=new URLSearchParams(location.search).get('theme');if(q){q==='sauge'?localStorage.removeItem('ld-theme'):localStorage.setItem('ld-theme',q);}var t=localStorage.getItem('ld-theme');if(t)d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>"
+
+
 def head(title, desc, canonical, extra=""):
     return f"""<!doctype html>
 <html lang="fr" class="no-js">
@@ -106,7 +109,7 @@ def head(title, desc, canonical, extra=""):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>document.documentElement.classList.replace('no-js','js');</script>
+{THEME_JS}
 {extra}
 </head>
 """
