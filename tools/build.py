@@ -1,0 +1,612 @@
+# -*- coding: utf-8 -*-
+"""Génère les pages HTML statiques du site (index, carte, crédits).
+
+Usage : python tools/build.py   (depuis la racine du dépôt)
+Les fichiers générés sont commités : aucun build n'est nécessaire sur Render.
+"""
+import json
+import os
+from html import escape
+
+from menu_data import SECTIONS, LUNCH
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+SITE = {
+    "name": "Le Domaine Libanais",
+    "phone": "01 82 38 01 06",
+    "phone_href": "tel:+33182380106",
+    "email": "ledomainelibanais@gmail.com",
+    "street": "13 rue du Rocher",
+    "complement": "Centre commercial du Domaine",
+    "city": "94440 Santeny",
+    "facebook": "https://www.facebook.com/domainelibanais",
+    "instagram": "https://www.instagram.com/ledomainelibanais/",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Le+Domaine+Libanais+13+rue+du+Rocher+94440+Santeny",
+    "pdf": "assets/docs/carte-le-domaine-libanais.pdf",
+}
+
+# --------------------------------------------------------------------------
+# Icônes (tracés Lucide, licence ISC)
+# --------------------------------------------------------------------------
+ICONS = {
+    "phone": '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+    "menu": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    "pin": '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    "mail": '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
+    "clock": '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    "truck": '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    "bag": '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+    "utensils": '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+    "leaf": '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',
+    "chef": '<path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/>',
+    "download": '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+    "calendar": '<rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    "chat": '<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>',
+    "heart": '<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+    "info": '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+    "instagram": '<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+    "facebook": '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+    "arrow": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    "car": '<path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+    "ticket": '<path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>',
+}
+STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>'
+
+
+def icon(name):
+    return ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" '
+            'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+            f'{ICONS[name]}</svg>')
+
+
+def leaf_mark(uid, cls="brand-mark", color="#8a9a83"):
+    """Feuille segmentée inspirée du logo (lignes découpées via un masque)."""
+    return (f'<svg class="{cls}" viewBox="0 0 34 42" aria-hidden="true" focusable="false"><defs><mask id="lm-{uid}">'
+            '<rect width="34" height="42" fill="#fff"/><g stroke="#000" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">'
+            '<path d="M9 9l7.5 7L25 8"/><path d="M2 21l15 8 15-9"/><path d="M16.5 16v13"/><path d="M3 34l14-5"/></g></mask></defs>'
+            f'<path mask="url(#lm-{uid})" fill="{color}" d="M17 1c9 7.5 16 16.5 16 25.5C33 35 26 41 17 41S1 35 1 26.5C1 17.5 8 8.5 17 1z"/></svg>')
+
+
+def price(p, euro=True):
+    return f'<span class="price">{p}<small>{" €" if euro else ""}</small></span>'
+
+
+VEG_BADGE = f'<span class="veg-badge" title="Végétarien">{icon("leaf")}<span class="visually-hidden">Végétarien</span></span>'
+
+# --------------------------------------------------------------------------
+# Gabarit commun
+# --------------------------------------------------------------------------
+NAV = [
+    ("index.html#maison", "La maison", "home"),
+    ("index.html#signatures", "Nos mezzes", "home"),
+    ("index.html#traiteur", "Traiteur", "home"),
+    ("index.html#infos", "Horaires & accès", "home"),
+]
+
+
+def head(title, desc, canonical, extra=""):
+    return f"""<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<meta name="theme-color" content="#f6f2ea">
+<link rel="canonical" href="{canonical}">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:image" content="assets/img/site/hero-mezzes.webp">
+<meta property="og:locale" content="fr_FR">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>document.documentElement.classList.replace('no-js','js');</script>
+{extra}
+</head>
+"""
+
+
+def header(page):
+    links = []
+    for href, label, _ in NAV:
+        if page == "home":
+            href = href.replace("index.html", "")
+        links.append(f'<li><a href="{href}">{label}</a></li>')
+    current = ' aria-current="page"' if page == "carte" else ""
+    return f"""<a class="skip-link" href="#contenu">Aller au contenu</a>
+<header class="site-header" id="top">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Le Domaine Libanais — accueil">
+      {leaf_mark("h")}
+      <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><span></span></button>
+    <nav class="main-nav" id="menu-principal" aria-label="Navigation principale">
+      <ul>
+        {''.join(links)}
+        <li><a class="btn btn-primary" href="carte.html"{current}>{icon("menu")}Voir la carte</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+"""
+
+
+def footer():
+    return f"""<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Le Domaine Libanais — accueil">
+          {leaf_mark("f", color="#b9c5b2")}
+          <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
+        </a>
+        <p class="footer-tagline">Un voyage culinaire aux couleurs de la Méditerranée, au cœur de Santeny.</p>
+        <div class="socials">
+          <a href="{SITE['instagram']}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{icon("instagram")}</a>
+          <a href="{SITE['facebook']}" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">{icon("facebook")}</a>
+        </div>
+      </div>
+      <div>
+        <h4>Nous trouver</h4>
+        <ul>
+          <li>{SITE['street']}</li>
+          <li>{SITE['complement']}</li>
+          <li>{SITE['city']}</li>
+          <li><a href="{SITE['maps']}" target="_blank" rel="noopener">Itinéraire</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Horaires</h4>
+        <ul>
+          <li>Lundi – samedi</li>
+          <li>11h – 14h · 18h – 22h</li>
+          <li>Dimanche : fermé</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="{SITE['phone_href']}">{SITE['phone']}</a></li>
+          <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
+          <li><a href="carte.html">La carte</a></li>
+          <li><a href="{SITE['pdf']}" download>Carte en PDF</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span data-year>2026</span> Le Domaine Libanais · Santeny</span>
+      <a href="credits.html">Crédits photos</a>
+    </div>
+  </div>
+</footer>
+<div class="mobile-bar" aria-label="Actions rapides">
+  <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}Appeler</a>
+  <a class="btn btn-primary" href="carte.html">{icon("menu")}La carte</a>
+</div>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+
+
+def img(src, alt, w, h, cls="", eager=False):
+    loading = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    c = f' class="{cls}"' if cls else ""
+    return f'<img{c} src="{src}" alt="{escape(alt)}" width="{w}" height="{h}" {loading} decoding="async">'
+
+
+def find_item(name):
+    for s in SECTIONS:
+        for it in s.get("items", []):
+            if it["name"] == name:
+                return it
+    raise KeyError(name)
+
+
+# --------------------------------------------------------------------------
+# Page d'accueil
+# --------------------------------------------------------------------------
+def build_index():
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": SITE["name"],
+        "image": "assets/img/site/hero-mezzes.webp",
+        "servesCuisine": ["Libanaise", "Méditerranéenne"],
+        "priceRange": "€€",
+        "telephone": "+33182380106",
+        "email": SITE["email"],
+        "address": {"@type": "PostalAddress", "streetAddress": "13 rue du Rocher, Centre commercial du Domaine",
+                    "postalCode": "94440", "addressLocality": "Santeny", "addressCountry": "FR"},
+        "geo": {"@type": "GeoCoordinates", "latitude": 48.7274, "longitude": 2.5739},
+        "openingHoursSpecification": [
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "14:00"},
+            {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:00"},
+        ],
+        "hasMenu": "carte.html",
+        "sameAs": [SITE["facebook"], SITE["instagram"]],
+    }
+    extra = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
+
+    def card(name, image, tag, wide=False, alt=None, title=None):
+        it = find_item(name)
+        cls = "dish-card is-wide reveal" if wide else "dish-card reveal"
+        w, h = (800, 600)
+        return f"""<a class="{cls}" href="carte.html">
+          <div class="dish-media">{img(f"assets/img/plats/{image}.webp", alt or it["name"], w, h)}</div>
+          <div class="dish-body">
+            <span class="dish-tag">{tag}</span>
+            <h3>{title or it["name"].rstrip("*")}</h3>
+            <p>{escape(it["desc"])}</p>
+            <div class="dish-meta"><span class="visually-hidden">Prix</span>{price(it["price"])}</div>
+          </div>
+        </a>"""
+
+    dishes = "\n".join([
+        card("Hommos", "houmous", "Mezze froide", wide=True, alt="Hommos nappé d'huile d'olive, persil et paprika"),
+        card("Taboulé", "taboule", "Mezze froide", alt="Taboulé au persil frais et blé concassé"),
+        card("Kébbé boulette", "kebbe", "Mezze chaude · 2 pièces", alt="Boulettes de kébbé dorées et menthe fraîche"),
+        card("Falafel", "falafel", "Mezze chaude · 2 pièces", alt="Falafels croustillants"),
+        card("Knéfé", "knefe", "Dessert", alt="Knéfé au fromage fondu et éclats de pistache"),
+        card("Fatayer", "fatayer", "Mezze chaude · 2 pièces", alt="Fatayer, chaussons aux épinards citronnés"),
+        card("Assiette du Domaine*", "brochettes", "L'assiette signature", wide=True, alt="Brochettes grillées", title="Assiette du Domaine"),
+    ])
+
+    formulas = f"""
+      <article class="formula reveal">
+        <p class="when">À partager</p>
+        <h3>Formule pour 2</h3>
+        <ul><li>4 mezzes froides</li><li>3 paires de mezzes chaudes</li></ul>
+        {price("35")}
+      </article>
+      <article class="formula is-feature reveal">
+        <p class="when">À partager</p>
+        <h3>Formule pour 4</h3>
+        <ul><li>6 mezzes froides</li><li>6 paires de mezzes chaudes</li></ul>
+        {price("60")}
+      </article>
+      <article class="formula reveal">
+        <p class="when">Midi en semaine</p>
+        <h3>Menu sandwich</h3>
+        <ul><li>1 sandwich</li><li>1 mezze chaude ou froide</li><li>1 baklawa ou 1 boisson</li></ul>
+        <span class="price"><small>dès </small>12<small> €</small></span>
+      </article>
+      <article class="formula reveal">
+        <p class="when">Midi en semaine</p>
+        <h3>Menu assiette</h3>
+        <ul><li>1 assiette kafta, taouk ou mixte</li><li>1 mezze chaude</li><li>1 boisson</li></ul>
+        <span class="price"><small>dès </small>16,5<small> €</small></span>
+      </article>"""
+
+    html = head(
+        "Le Domaine Libanais — Restaurant & Traiteur libanais à Santeny",
+        "Restaurant et traiteur libanais à Santeny (94) : mezzes, grillades, chawarma et pâtisseries orientales. Sur place, à emporter ou en livraison. Du lundi au samedi.",
+        "https://le-domaine-libanais.onrender.com/",
+        extra,
+    ) + "<body>\n" + header("home") + f"""
+<main id="contenu">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="status-pill" data-open-status aria-live="polite">Lundi – samedi · 11h–14h · 18h–22h</p>
+        <h1>La table libanaise, <em>généreuse</em> et authentique.</h1>
+        <p class="hero-lead">Mezzes à partager, grillades au feu et douceurs à la pistache&nbsp;: un voyage aux couleurs de la Méditerranée, au cœur de Santeny.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="carte.html">{icon("menu")}Découvrir la carte</a>
+          <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt>Le chef</dt><dd>30 ans de métier</dd></div>
+          <div><dt>Service</dt><dd>Sur place · Emporter · Livraison</dd></div>
+        </dl>
+      </div>
+      <div class="hero-visual">
+        <div class="arch">{img("assets/img/site/hero-mezzes.webp", "Table de mezzes libanais : hommos, moutabal, taboulé, falafel et fatayer", 960, 804, eager=True)}</div>
+        <div class="hero-badge">
+          <strong>4,8</strong>
+          <span><span class="stars" aria-hidden="true">{STAR * 5}</span><br>sur plus de 200 avis Google</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-band" aria-hidden="true"></div>
+
+  <section class="section" id="maison" aria-labelledby="maison-titre">
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <div class="main">{img("assets/img/site/salle.webp", "La salle lumineuse du Domaine Libanais, sa vitrine de mezzes et ses photos anciennes du Liban", 1379, 1400)}</div>
+        <div class="inset">{img("assets/img/site/mouhallabieh-maison.webp", "Mouhallabieh maison aux éclats de pistache", 800, 1000)}</div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="kicker">La maison</p>
+        <h2 id="maison-titre">Les traditions du Liban, servies avec le cœur.</h2>
+        <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
+        <p>Au Domaine Libanais, il vous fait découvrir les traditions de la gastronomie libanaise à travers une carte évolutive qui mêle authenticité et originalité. Mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries parfumées à la fleur d'oranger : tout ce qui fait la générosité de la table libanaise.</p>
+        <ul class="pillars">
+          <li>{icon("chef")}<strong>Savoir-faire</strong><span>Plus de 30 ans de cuisine, au Liban puis en France.</span></li>
+          <li>{icon("leaf")}<strong>Végétarien</strong><span>Une large part de la carte, signalée d'une feuille.</span></li>
+          <li>{icon("heart")}<strong>Accueil familial</strong><span>Une salle claire et chaleureuse, comme à la maison.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section signatures" id="signatures" aria-labelledby="signatures-titre">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div>
+          <p class="kicker">Nos incontournables</p>
+          <h2 id="signatures-titre">Ce que l'on vient chercher chez nous.</h2>
+          <p>Une sélection de la carte. Tout se partage, rien ne se refuse.</p>
+        </div>
+        <a class="btn btn-ghost" href="carte.html">Toute la carte {icon("arrow")}</a>
+      </div>
+      <div class="dish-grid">
+        {dishes}
+      </div>
+
+      <div class="menu-cta reveal">
+        <div class="menu-cta-copy">
+          <p class="kicker">La carte</p>
+          <h2>Près de 60 plats, du mezze au dessert.</h2>
+          <p>Mezzes froides et chaudes, sandwichs, assiettes, grillades, desserts, vins libanais Ksara&nbsp;: parcourez toute la carte, illustrée et filtrable par plats végétariens.</p>
+          <div class="menu-cta-actions">
+            <a class="btn btn-light" href="carte.html">{icon("menu")}Voir la carte</a>
+            <a class="btn btn-outline-light" href="{SITE['pdf']}" download>{icon("download")}Carte en PDF</a>
+          </div>
+        </div>
+        <div class="menu-cta-media">{img("assets/img/plats/mezzes-table.webp", "Assortiment de mezzes à partager", 800, 600)}</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="formules" aria-labelledby="formules-titre">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Formules</p>
+        <h2 id="formules-titre">À deux, à quatre, ou le temps d'un déjeuner.</h2>
+      </div>
+      <div class="formulas-grid">{formulas}
+      </div>
+      <p class="note">Menus du midi du lundi au vendredi, hors jours fériés et week-end. Détail des menus sur <a href="carte.html#menu-midi">la carte</a>.</p>
+    </div>
+  </section>
+
+  <section class="section catering" id="traiteur" aria-labelledby="traiteur-titre">
+    <div class="container catering-grid">
+      <div class="reveal">
+        <p class="kicker">Traiteur</p>
+        <h2 id="traiteur-titre">Vos événements, à la libanaise.</h2>
+        <p>Anniversaire, repas de famille, fête d'entreprise, buffet&nbsp;: nous vous accompagnons pour composer un menu à votre goût, du plateau de mezzes au buffet complet.</p>
+        <ol class="steps">
+          <li><span class="ico">{icon("chat")}</span><div><strong>Parlez-nous de votre projet</strong><span>Nombre d'invités, date, envies, budget.</span></div></li>
+          <li><span class="ico">{icon("utensils")}</span><div><strong>Nous composons votre menu</strong><span>Mezzes, grillades, desserts, sur mesure.</span></div></li>
+          <li><span class="ico">{icon("calendar")}</span><div><strong>Le jour J, on s'occupe de tout</strong><span>Nous préparons tout, vous profitez de vos invités.</span></div></li>
+        </ol>
+        <div class="hero-actions" style="margin-bottom:0">
+          <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
+          <a class="btn btn-ghost" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
+        </div>
+      </div>
+      <div class="catering-media reveal" aria-hidden="true">
+        {img("assets/img/plats/fatayer.webp", "", 720, 720)}
+        {img("assets/img/plats/baklawa.webp", "", 800, 600)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="infos" aria-labelledby="infos-titre">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Infos pratiques</p>
+        <h2 id="infos-titre">Venez nous voir, ou on vient à vous.</h2>
+      </div>
+      <div class="info-grid">
+        <div class="info-card reveal">
+          <h3>{icon("clock")}Horaires</h3>
+          <table class="hours" data-hours>
+            <caption class="visually-hidden">Horaires d'ouverture</caption>
+            <tbody>
+              <tr data-day="1"><th scope="row">Lundi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="2"><th scope="row">Mardi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="3"><th scope="row">Mercredi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="4"><th scope="row">Jeudi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="5"><th scope="row">Vendredi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="6"><th scope="row">Samedi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-card reveal">
+          <h3>{icon("truck")}Livraison</h3>
+          <p>Commandez par téléphone, nous livrons à&nbsp;:</p>
+          <ul class="chip-list">
+            <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
+          </ul>
+          <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
+        </div>
+        <div class="info-card reveal">
+          <h3>{icon("pin")}Nous trouver</h3>
+          <ul class="contact-list">
+            <li><a href="{SITE['maps']}" target="_blank" rel="noopener">{icon("pin")}<span>{SITE['street']}, {SITE['complement']}<br>{SITE['city']}</span></a></li>
+            <li><a href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a></li>
+            <li><a href="mailto:{SITE['email']}">{icon("mail")}<span>{SITE['email']}</span></a></li>
+          </ul>
+          <div class="map-frame">
+            <iframe title="Plan d'accès au Domaine Libanais, Santeny" loading="lazy"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="services reveal">
+        <div>{icon("utensils")}Sur place</div>
+        <div>{icon("bag")}À emporter</div>
+        <div>{icon("truck")}Livraison</div>
+        <div>{icon("sun")}Terrasse</div>
+        <div>{icon("car")}Parking du centre commercial</div>
+        <div>{icon("ticket")}Titres-restaurant acceptés</div>
+      </div>
+    </div>
+  </section>
+</main>
+""" + footer()
+    return html
+
+
+# --------------------------------------------------------------------------
+# Page carte
+# --------------------------------------------------------------------------
+def menu_item(it, badge=True):
+    veg = " data-veg" if it.get("veg") else ""
+    qty = f'<span class="qty">{it["qty"]}</span>' if it.get("qty") else ""
+    vb = VEG_BADGE if (it.get("veg") and badge) else ""
+    desc = f'<p>{escape(it["desc"])}</p>' if it["desc"] else ""
+    text = (f'<div class="row"><h3>{escape(it["name"])}{qty}{vb}</h3><span class="dots" aria-hidden="true"></span>'
+            f'{price(it["price"])}</div>{desc}')
+    if it.get("img"):
+        thumb = img(f"assets/img/plats/{it['img']}.webp", "", 800, 600, cls="thumb")
+        return f'<li class="menu-item has-thumb"{veg}>{thumb}<div>{text}</div></li>'
+    return f'<li class="menu-item"{veg}>{text}</li>'
+
+
+def featured_card(name, image):
+    it = find_item(name)
+    veg = " data-veg" if it.get("veg") else ""
+    w, h = (720, 720) if image in ("fatayer", "mouhallabieh-maison") else (800, 600)
+    if image == "mouhallabieh-maison":
+        w, h = 800, 1000
+    vb = VEG_BADGE if it.get("veg") else ""
+    return f"""<article class="featured reveal"{veg}>
+          <figure>{img(f"assets/img/{'site' if image == 'mouhallabieh-maison' else 'plats'}/{image}.webp", it["name"].rstrip("*"), w, h)}</figure>
+          <div class="body">
+            <div class="row"><h3>{escape(it["name"].rstrip("*"))}{vb}</h3>{price(it["price"])}</div>
+            <p>{escape(it["desc"])}</p>
+          </div>
+        </article>"""
+
+
+def build_carte():
+    nav = "".join(f'<li><a href="#{s["id"]}">{s["title"]}</a></li>' for s in SECTIONS)
+    blocks = []
+    for s in SECTIONS:
+        intro = f'<p>{s["intro"]}</p>' if s.get("intro") else ""
+        if s.get("lunch"):
+            cards = []
+            for m in LUNCH:
+                cls = "formula is-feature" if m.get("feature") else "formula"
+                veg = " data-veg" if m.get("veg") else ""
+                lis = "".join(f"<li>{escape(x)}</li>" for x in m["items"])
+                cards.append(f'<article class="{cls} reveal"{veg}><p class="when">Menu midi</p><h3>{m["title"]}</h3><ul>{lis}</ul>{price(m["price"])}</article>')
+            body = f'<div class="lunch-grid">{"".join(cards)}</div><p class="note">*Servie avec deux accompagnements au choix. Accompagnement supplémentaire : 2,5 €.</p>'
+            blocks.append(f"""<section class="menu-section no-veg-hide" id="{s["id"]}" aria-labelledby="{s["id"]}-t">
+      <div class="container">
+        <div class="menu-section-head"><div><h2 id="{s["id"]}-t">{s["title"]}</h2>{intro}</div></div>
+        {body}
+      </div>
+    </section>""")
+            continue
+        items = s["items"]
+        has_veg = any(i.get("veg") for i in items)
+        feat = ""
+        if s.get("featured"):
+            feat = '<div class="featured-row">' + "".join(featured_card(n, im) for n, im in s["featured"]) + "</div>"
+        badge = s["id"] not in ("boissons", "bieres-alcools", "sauces")
+        lis = "\n        ".join(menu_item(i, badge) for i in items)
+        wines = ""
+        if s.get("wines"):
+            rows = "".join(f'<tr><th scope="row">{n} <span class="qty">{c}</span></th><td class="num">{price(a)}</td><td class="num">{price(b)}</td></tr>' for n, c, a, b in s["wines"])
+            wines = f"""<h3 style="margin-top:48px;font-size:2rem">Vins libanais</h3>
+        <table class="wine-table"><caption class="visually-hidden">Vins libanais du domaine Ksara</caption>
+          <thead><tr><th scope="col">Domaine Ksara, vallée de la Bekaa</th><th scope="col" class="num">37,5 cl</th><th scope="col" class="num">75 cl</th></tr></thead>
+          <tbody>{rows}</tbody></table>"""
+        note = f'<div class="callout">{icon("info")}<p>{s["note"]}</p></div>' if s.get("note") else ""
+        cls = "menu-section" + ("" if has_veg else " no-veg")
+        blocks.append(f"""<section class="{cls}" id="{s["id"]}" aria-labelledby="{s["id"]}-t">
+      <div class="container">
+        <div class="menu-section-head"><div><h2 id="{s["id"]}-t">{s["title"]}</h2>{intro}</div></div>
+        {feat}
+        <ul class="menu-list">
+        {lis}
+        </ul>
+        {wines}
+        {note}
+      </div>
+    </section>""")
+
+    html = head(
+        "La carte — Le Domaine Libanais, Santeny",
+        "La carte du Domaine Libanais à Santeny : mezzes froides et chaudes, sandwichs, assiettes, grillades, menus midi, desserts orientaux et vins libanais.",
+        "https://le-domaine-libanais.onrender.com/carte.html",
+    ) + '<body class="page-carte">\n' + header("carte") + f"""
+<main id="contenu">
+  <section class="menu-hero">
+    <div class="container menu-hero-grid">
+      <div>
+        <p class="kicker">La carte</p>
+        <h1>Mezzes, grillades <em style="color:var(--sage-700)">&amp;</em> douceurs.</h1>
+        <p>Une carte évolutive qui mêle authenticité et originalité. Sur place, à emporter ou en livraison. Prix nets en euros.</p>
+      </div>
+      <div class="menu-hero-actions">
+        <a class="btn btn-ghost" href="{SITE['pdf']}" download>{icon("download")}Télécharger en PDF</a>
+        <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="menu-toolbar">
+    <div class="container menu-toolbar-inner">
+      <nav class="cat-nav" aria-label="Rubriques de la carte"><ul>{nav}</ul></nav>
+      <button class="veg-toggle" type="button" aria-pressed="false" data-veg-toggle>{icon("leaf")}<span>Végétarien<span class="label-long"> uniquement</span></span></button>
+    </div>
+  </div>
+
+  <div class="menu-sections">
+    {"".join(blocks)}
+  </div>
+  <div class="container"><p class="note" style="margin:48px 0 0">Les photos sont présentées à titre d'illustration. Pour toute allergie ou intolérance, n'hésitez pas à nous demander la composition de nos plats.</p></div>
+  <div style="height:64px"></div>
+</main>
+""" + footer()
+    return html
+
+
+# --------------------------------------------------------------------------
+# Crédits
+# --------------------------------------------------------------------------
+def build_credits():
+    credits = json.load(open(os.path.join(ROOT, "assets", "credits.json"), encoding="utf-8"))
+    lis = []
+    for c in credits:
+        lis.append(f"""<li>{img(f"assets/img/plats/{c['name']}.webp", "", 72, 72)}
+          <div><strong>{escape(c['title'])}</strong><br>{escape(c['artist'])} · {escape(c['license'])}<br>
+          <a href="{escape(c['page'])}" target="_blank" rel="noopener">Source Wikimedia Commons</a></div></li>""")
+    html = head("Crédits photos — Le Domaine Libanais", "Crédits et licences des photographies utilisées sur le site.", "https://le-domaine-libanais.onrender.com/credits.html") + "<body>\n" + header("credits") + f"""
+<main id="contenu" class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="kicker">Crédits</p>
+      <h1 style="font-size:clamp(2.4rem,5vw,3.6rem)">Crédits photos</h1>
+      <p>Les photos de la salle et du mouhallabieh appartiennent au Domaine Libanais. Les photos d'illustration des plats proviennent de Wikimedia Commons et sont utilisées conformément à leurs licences (CC0, domaine public, CC BY, CC BY-SA), recadrées et compressées pour le web. Icônes : Lucide (licence ISC).</p>
+    </div>
+    <ul class="credits-list">
+      {"".join(lis)}
+    </ul>
+  </div>
+</main>
+""" + footer()
+    return html
+
+
+if __name__ == "__main__":
+    for name, fn in [("index.html", build_index), ("carte.html", build_carte), ("credits.html", build_credits)]:
+        with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
+            f.write(fn())
+        print("écrit", name)
