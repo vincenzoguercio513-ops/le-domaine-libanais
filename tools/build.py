@@ -86,18 +86,18 @@ NAV = [
 ]
 
 
-THEME_JS = "<script>(function(d){d.classList.replace('no-js','js');try{var q=new URLSearchParams(location.search).get('theme');if(q)localStorage.setItem('ld-theme',q);var t=localStorage.getItem('ld-theme');if(t==='sauge')d.removeAttribute('data-theme');else if(t)d.setAttribute('data-theme',t);}catch(e){}})(document.documentElement);</script>"
+THEME_JS = "<script>document.documentElement.classList.replace('no-js','js');</script>"
 
 
 def head(title, desc, canonical, extra=""):
     return f"""<!doctype html>
-<html lang="fr" class="no-js" data-theme="terracotta">
+<html lang="fr" class="no-js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#f7f0e6">
+<meta name="theme-color" content="#f2a71b">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="{escape(title)}">
@@ -300,38 +300,34 @@ def build_index():
         extra,
     ) + "<body>\n" + header("home") + f"""
 <main id="contenu">
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-copy">
+  <section class="poster" aria-labelledby="poster-titre">
+    <div class="poster-sky">
+      <div class="container poster-sky-inner">
         <p class="status-pill" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</p>
-        <h1>La table libanaise, généreuse et authentique.</h1>
-        <p class="hero-lead">Mezzes à partager, grillades au feu et douceurs à la pistache&nbsp;: un voyage aux couleurs de la Méditerranée, au cœur de Santeny.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="carte.html">{icon("menu")}Découvrir la carte</a>
-          <a class="btn btn-ghost hero-phone" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
-        </div>
+        <h1 id="poster-titre">Le Liban à table, à Santeny.</h1>
+        <p class="poster-ar" lang="ar" dir="rtl" title="Bienvenue">أهلا وسهلا</p>
+        <p class="poster-lead">Mezzes à partager, grillades et douceurs à la pistache, sur place, à emporter ou livrés chez vous.</p>
+      </div>
+      <figure class="sun">{img("assets/img/site/hero-mezzes.webp", "Table de mezzes libanais : hommos, moutabal, taboulé, falafel et fatayer", 960, 804, eager=True)}</figure>
+    </div>
+    <div class="poster-sea">
+      <svg class="waves" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 Q 60 0 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30" fill="none" stroke="currentColor" stroke-width="6"/></svg>
+      <div class="container poster-sea-inner">
+        <p class="rating"><strong>4,8</strong><span class="stars" aria-hidden="true">{STAR * 5}</span><span>sur plus de 200 avis Google</span></p>
         <div class="hero-peek">
           <p class="hero-peek-title">À la carte, faites glisser</p>
           <ul class="peek-list">
             {peek}
           </ul>
         </div>
-        <dl class="hero-facts">
-          <div><dt>Le chef</dt><dd>30 ans de métier</dd></div>
-          <div><dt>Service</dt><dd>Sur place · Emporter · Livraison</dd></div>
-        </dl>
-      </div>
-      <div class="hero-visual">
-        <div class="arch">{img("assets/img/site/hero-mezzes.webp", "Table de mezzes libanais : hommos, moutabal, taboulé, falafel et fatayer", 960, 804, eager=True)}</div>
-        <div class="hero-badge">
-          <strong>4,8</strong>
-          <span><span class="stars" aria-hidden="true">{STAR * 5}</span><br>sur plus de 200 avis Google</span>
-        </div>
       </div>
     </div>
+    <nav class="tear-strip" aria-label="Actions principales">
+      <a class="tear tear-carte" href="carte.html">{icon("menu")}<span>Voir la carte</span></a>
+      <a class="tear tear-tel" href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a>
+      <a class="tear tear-traiteur" href="#traiteur">{icon("utensils")}<span>Traiteur</span></a>
+    </nav>
   </section>
-
-  <div class="tile-band" aria-hidden="true"></div>
 
   <section class="section" id="maison" aria-labelledby="maison-titre">
     <div class="container about-grid">
