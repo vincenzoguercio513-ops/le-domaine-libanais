@@ -97,7 +97,7 @@ def head(title, desc, canonical, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#f2a71b">
+<meta name="theme-color" content="#cfe3dc">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="{escape(title)}">

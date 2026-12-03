@@ -270,7 +270,7 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .info-card h3 { display: flex; align-items: center; gap: 10px; font-size: 1.7rem; color: var(--outremer); }
 .info-card h3 svg { width: 26px; height: 26px; color: var(--grenade); }
 .hours { width: 100%; border-collapse: collapse; }
-.hours th, .hours td { text-align: left; padding: 9px 0; border-bottom: 1px dashed rgba(22, 33, 62, .3); font-weight: 400; }
+.hours th, .hours td { text-align: left; padding: 9px 0; border-bottom: 1px dashed rgba(21, 48, 44, .28); font-weight: 400; }
 .hours td { text-align: right; font-variant-numeric: tabular-nums; }
 .hours tr.is-today th, .hours tr.is-today td { font-weight: 700; color: var(--grenade); }
 .hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
@@ -294,7 +294,7 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .services svg { width: 24px; height: 24px; color: var(--outremer); }
 
 /* ---------- Pied de page ---------- */
-.site-footer { background: var(--encre); color: #c9cfdd; padding: 88px 0 28px; }
+.site-footer { background: var(--encre); color: #c5d6d1; padding: 88px 0 28px; }
 .site-footer a { color: var(--calcaire); text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
@@ -355,7 +355,7 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 .featured p { margin: 0; color: var(--muted); font-size: .95rem; }
 
 .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; list-style: none; padding: 0; margin: 0; }
-.menu-item { padding: 15px 0; border-bottom: 1px dashed rgba(22, 33, 62, .3); }
+.menu-item { padding: 15px 0; border-bottom: 1px dashed rgba(21, 48, 44, .28); }
 .menu-item.has-thumb { display: grid; grid-template-columns: 70px 1fr; gap: 16px; align-items: center; }
 .menu-item .thumb { width: 70px; height: 70px; object-fit: cover; border-radius: 50%; border: 3px solid var(--safran); }
 .menu-item .row { display: flex; align-items: baseline; gap: 10px; }
@@ -369,7 +369,7 @@ p { margin: 0 0 16px; text-wrap: pretty; }
 
 .lunch-grid .formula { border-top-color: var(--grenade); }
 .wine-table { width: 100%; border-collapse: collapse; border-top: var(--rule); }
-.wine-table th, .wine-table td { padding: 13px 0; border-bottom: 1px dashed rgba(22, 33, 62, .3); text-align: left; }
+.wine-table th, .wine-table td { padding: 13px 0; border-bottom: 1px dashed rgba(21, 48, 44, .28); text-align: left; }
 .wine-table thead th { font-weight: 600; font-size: .95rem; color: var(--muted); }
 .wine-table .num { text-align: right; width: 90px; }
 .wine-table tbody th { font-family: var(--font-display); font-size: 1.3rem; }
@@ -456,7 +456,7 @@ body.veg-only .menu-section.no-veg { display: none; }
   .brand-mark { width: 26px; height: 34px; }
   .pillars { grid-template-columns: 1fr; }
   .pillars li, .pillars li + li { padding: 14px 0 0; border-left: 0; }
-  .pillars li + li { border-top: 1px dashed rgba(22, 33, 62, .3); margin-top: 12px; }
+  .pillars li + li { border-top: 1px dashed rgba(21, 48, 44, .28); margin-top: 12px; }
   .dish-grid, .formulas-grid {
     display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
     margin: 0 -20px; padding: 0 20px 6px; scroll-padding-left: 20px;
@@ -512,3 +512,26 @@ h1, h2, h3, .poster-lead, .about-copy .lead, .tear, .btn, .peek-name, .price { w
 @media (max-width: 900px) {
   .menu-hero::after { width: 170px; height: 170px; right: -80px; top: -80px; }
 }
+
+/* ==========================================================================
+   Palette « vert d'eau et sauge » : les couleurs de la salle et du logo.
+   Les noms de variables restent ceux de l'affiche, seuls les tons changent.
+   ========================================================================== */
+:root {
+  --safran: #cfe3dc;        /* ciel : vert d'eau clair (murs de la salle) */
+  --outremer: #1f5a52;      /* mer : vert profond */
+  --outremer-deep: #174841;
+  --grenade: #946519;       /* action et prix : miel ambré */
+  --calcaire: #f7f5ef;      /* fond : blanc cassé */
+  --encre: #15302c;         /* texte : vert nuit */
+  --on-grenade: #fffaf0;
+  --muted: #4a5e5a;
+}
+.stars, .rating strong { color: #e6bd6a; }
+.signatures .kicker, .menu-hero .kicker, .hero-peek-title { color: #e6bd6a; }
+.menu-cta .kicker, .catering .kicker { color: #f3dca8; }
+.catering .steps li { border-left-color: #f3dca8; }
+.about-media .inset { border-color: var(--sauge); }
+.menu-item .thumb { border-color: var(--sauge); }
+.footer-grid h4 { color: #e6bd6a; }
+.status-pill::before { background: #8fd3a5; }
