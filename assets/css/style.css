@@ -478,3 +478,92 @@ body.veg-only .menu-section.no-veg { display: none; }
   .board-name { font-size: 1.15rem; }
   .board .price { font-size: 1.25rem; }
 }
+
+/* ==========================================================================
+   Retours : titre, index en tuiles, fonds plus contrastés, infos aérées
+   ========================================================================== */
+
+/* Titre : sur toute la largeur, en deux lignes ; texte et actions côte à côte en dessous ; vitrine en bas */
+.hero-grid { grid-template-columns: 1fr; gap: clamp(36px, 4vw, 56px); }
+.hero h1 { max-width: 16em; font-size: clamp(2.6rem, 5.4vw, 5rem); line-height: 1.04; margin-bottom: 28px; }
+.hero-row { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: start; padding-top: 28px; border-top: 1px solid var(--ligne); }
+.hero-lead { margin: 0; max-width: 48ch; }
+.hero-side { display: grid; gap: 18px; justify-items: start; }
+.hero-facts { margin: 0; padding: 0; border: 0; }
+.trays { grid-template-columns: repeat(6, 1fr); }
+
+/* Index de la carte : bande vert profond, tuiles photo */
+.menu-index { background: var(--sarcelle-fonce); color: var(--blanc); border: 0; }
+.menu-index h2 { color: var(--blanc); }
+.menu-index .section-head p { color: #cfe3dd; }
+.menu-index .btn-ghost { border-color: rgba(255,255,255,.7); color: var(--blanc); }
+.menu-index .btn-ghost:hover { background: rgba(255,255,255,.12); }
+.idx-list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; column-gap: 18px; }
+.idx-tile a {
+  display: flex; flex-direction: column; height: 100%; padding: 0; border: 0; border-radius: var(--r); overflow: hidden;
+  background: var(--blanc); color: var(--nuit); text-decoration: none;
+  transition: transform .18s var(--ease), box-shadow .18s var(--ease);
+}
+.idx-tile a:hover { padding: 0; color: var(--nuit); transform: translateY(-4px); box-shadow: 0 0 0 3px var(--citron); }
+.idx-tile a:active { transform: translateY(-1px) scale(.98); }
+.idx-pic { display: block; aspect-ratio: 16 / 11; overflow: hidden; }
+.idx-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--ease); }
+.idx-tile a:hover .idx-pic img { transform: scale(1.06); }
+.idx-body { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; padding: 16px 18px 18px; }
+.idx-title { font-size: 1.25rem; font-weight: 500; line-height: 1.15; }
+.idx-meta { grid-column: 1; font-size: .9rem; color: var(--gris); }
+.idx-price { grid-column: 2; grid-row: 1 / 3; }
+.idx-tile--small { grid-column: span 1; }
+.idx-tile--small a { background: rgba(255,255,255,.1); color: var(--blanc); }
+.idx-tile--small a:hover { color: var(--blanc); }
+.idx-tile--small .idx-meta { color: #cfe3dd; }
+.idx-tile--small .idx-body { padding: 20px 18px; height: 100%; }
+
+/* Fonds de section nettement différents */
+.batroun { background: var(--menthe); }
+.batroun .menu-quote { background: var(--blanc); }
+.salle { background: var(--blanc); border: 0; }
+.formules { background: #fbf0c8; }                   /* citron pâle */
+.formules .board, .formules .board li { border-color: #e8d690; }
+#infos { background: var(--menthe); }
+
+/* Horaires, livraison, accès : trois blocs aérés */
+#infos h2 { margin-bottom: 44px; }
+.info-grid { gap: 28px; }
+.info-card, .info-card:first-child { background: var(--blanc); border: 0; border-radius: 20px; padding: 36px 34px; }
+.info-card + .info-card { border-left: 0; }
+.info-card h3 { font-size: 1.5rem; margin-bottom: 22px; }
+.hours th, .hours td { padding: 11px 0; }
+.chip-list { gap: 10px; margin: 18px 0 26px; }
+.contact-list { gap: 12px; margin-bottom: 26px; }
+.info-card .small { margin-top: 20px; }
+.map-frame { background: var(--menthe); }
+
+/* Page carte : en-têtes de rubrique en bandeau et fonds alternés */
+.menu-section:nth-of-type(even) { background: var(--lait); }
+.menu-section-head { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; padding: 22px 26px; margin-bottom: 30px; border-radius: var(--r); background: var(--sarcelle-fonce); color: var(--blanc); }
+.menu-section-head h2 { color: var(--blanc); font-size: clamp(1.8rem, 3vw, 2.5rem); }
+.menu-section-head p { color: #cfe3dd; margin: 0; }
+.menu-section-head > div { display: flex; align-items: baseline; gap: 6px 18px; flex-wrap: wrap; }
+
+@media (max-width: 1080px) {
+  .idx-list { grid-template-columns: repeat(3, 1fr); }
+  .trays { grid-template-columns: repeat(3, 1fr); }
+  .info-card:last-child { padding: 36px 34px; margin-top: 0; border-top: 0; }
+}
+@media (max-width: 900px) {
+  .hero h1 { font-size: clamp(2.2rem, 9.6vw, 3rem); margin-bottom: 14px; }
+  .hero-row { grid-template-columns: 1fr; gap: 16px; padding-top: 16px; }
+  .hero-side { gap: 10px; }
+  .hero-row + * { margin-top: 0; }
+  .idx-list { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .idx-title { font-size: 1.08rem; }
+  .idx-body { grid-template-columns: 1fr; padding: 12px 14px 14px; }
+  .idx-price { grid-column: 1; grid-row: auto; justify-self: start; margin-top: 6px; }
+  .info-grid { gap: 16px; }
+  .info-card, .info-card:first-child, .info-card:last-child { padding: 26px 22px; }
+}
+@media (max-width: 640px) {
+  .info-card + .info-card { margin-top: 0; padding-top: 26px; border-top: 0; }
+  .menu-section-head { padding: 18px 20px; }
+}

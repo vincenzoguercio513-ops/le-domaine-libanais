@@ -290,10 +290,18 @@ def build_index():
         rows.append((s["id"], s["title"], len(s["items"]), min(to_f(i["price"]) for i in s["items"])))
     def fmt(v):
         return (f"{v:.1f}".rstrip("0").rstrip(".")).replace(".", ",")
-    index_html = "\n".join(
-        f'''<li><a href="carte.html#{sid}"><span class="idx-title">{escape(t)}</span>
-              <span class="idx-meta">{n} choix</span><span class="idx-price">dès {fmt(v)} €</span></a></li>'''
-        for sid, t, n, v in rows)
+    tile_img = {"mezzes-froides": "houmous", "mezzes-chaudes": "kebbe", "sandwichs": "chawarma", "plats": "brochettes",
+                "viandes": "kafta", "formules": "mezzes-table", "menu-midi": "taouk", "desserts": "baklawa"}
+
+    def tile(sid, t, n, v):
+        pic = (f'<span class="idx-pic">{img(f"assets/img/plats/{tile_img[sid]}.webp", "", 800, 600)}</span>'
+               if sid in tile_img else "")
+        cls = "idx-tile" + ("" if sid in tile_img else " idx-tile--small")
+        return (f'<li class="{cls}"><a href="carte.html#{sid}">{pic}<span class="idx-body">'
+                f'<span class="idx-title">{escape(t)}</span><span class="idx-meta">{n} choix</span>'
+                f'<span class="idx-price">dès {fmt(v)} €</span></span></a></li>')
+    rows.sort(key=lambda r: 0 if r[0] in tile_img else 1)
+    index_html = "\n        ".join(tile(*r) for r in rows)
 
     html = head(
         "Le Domaine Libanais, restaurant et traiteur libanais à Santeny",
@@ -307,15 +315,19 @@ def build_index():
       <div class="hero-copy">
         <p class="hero-place">Restaurant et traiteur libanais à Santeny</p>
         <h1 id="hero-titre">Mezzes, grillades et pâtisseries libanaises.</h1>
-        <p class="hero-lead">Une carte préparée par un chef qui cuisine depuis plus de trente ans, au Liban puis en France. Sur place, à emporter ou livrée chez vous.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="carte.html">{icon("menu")}Voir la carte</a>
-          <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+        <div class="hero-row">
+          <p class="hero-lead">Une carte préparée par un chef qui cuisine depuis plus de trente ans, au Liban puis en France. Sur place, à emporter ou livrée chez vous.</p>
+          <div class="hero-side">
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="carte.html">{icon("menu")}Voir la carte</a>
+              <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+            </div>
+            <ul class="hero-facts">
+              <li><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></li>
+              <li><span class="stars" aria-hidden="true">{STAR * 5}</span> 4,8 sur plus de 200 avis Google</li>
+            </ul>
+          </div>
         </div>
-        <ul class="hero-facts">
-          <li><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></li>
-          <li><span class="stars" aria-hidden="true">{STAR * 5}</span> 4,8 sur plus de 200 avis Google</li>
-        </ul>
       </div>
       <div class="vitrine" aria-labelledby="vitrine-titre">
         <div class="vitrine-glass">
