@@ -125,7 +125,7 @@ def header(page):
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
       {leaf_mark("h")}
-      <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
+      <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; traiteur libanais · Santeny</span></span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu"><span></span></button>
     <nav class="main-nav" id="menu-principal" aria-label="Navigation principale">
@@ -310,28 +310,31 @@ def build_index():
         extra,
     ) + "<body>\n" + header("home") + f"""
 <main id="contenu">
-  <section class="hero" aria-labelledby="hero-titre">
-    <div class="container hero-grid">
-      <div class="hero-copy">
-        <p class="hero-place">Restaurant et traiteur libanais à Santeny</p>
-        <h1 id="hero-titre">Mezzes, grillades et pâtisseries libanaises.</h1>
-        <div class="hero-row">
-          <p class="hero-lead">Une carte préparée par un chef qui cuisine depuis plus de trente ans, au Liban puis en France. Sur place, à emporter ou livrée chez vous.</p>
-          <div class="hero-side">
-            <div class="hero-actions">
-              <a class="btn btn-primary" href="carte.html">{icon("menu")}Voir la carte</a>
-              <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
-            </div>
-            <ul class="hero-facts">
-              <li><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></li>
-              <li><span class="stars" aria-hidden="true">{STAR * 5}</span> 4,8 sur plus de 200 avis Google</li>
-            </ul>
-          </div>
+  <section class="intro" aria-labelledby="hero-titre">
+    <div class="intro-panel">
+      <div class="intro-inner">
+        <p class="intro-kind">Restaurant et traiteur libanais · Santeny</p>
+        <h1 id="hero-titre">Le Domaine Libanais</h1>
+        <p class="intro-lead">Mezzes, grillades et pâtisseries du Liban, préparés par un chef qui cuisine depuis plus de trente ans. Sur place, à emporter ou livrés chez vous.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="carte.html">{icon("menu")}Voir la carte</a>
+          <a class="btn btn-outline-light" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
         </div>
+        <ul class="intro-facts">
+          <li><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></li>
+          <li><span class="stars" aria-hidden="true">{STAR * 5}</span> 4,8 sur plus de 200 avis Google</li>
+          <li>{icon("pin")} 13 rue du Rocher, centre commercial du Domaine</li>
+        </ul>
       </div>
-      <div class="vitrine" aria-labelledby="vitrine-titre">
+    </div>
+    <figure class="intro-photo">{img("assets/img/site/hero-mezzes.webp", "Table de mezzes libanais : hommos, moutabal, taboulé, falafel et fatayer", 960, 804, eager=True)}</figure>
+  </section>
+
+  <section class="hero" aria-labelledby="vitrine-titre">
+    <div class="container">
+      <div class="vitrine">
         <div class="vitrine-glass">
-          <p class="vitrine-title" id="vitrine-titre">En vitrine</p>
+          <h2 class="vitrine-title" id="vitrine-titre">En vitrine</h2>
           <ul class="trays">
             {tray_html}
           </ul>

@@ -567,3 +567,49 @@ body.veg-only .menu-section.no-veg { display: none; }
   .info-card + .info-card { margin-top: 0; padding-top: 26px; border-top: 0; }
   .menu-section-head { padding: 18px 20px; }
 }
+
+/* ==========================================================================
+   Arrivée sur le site : on sait tout de suite où l'on est
+   ========================================================================== */
+/* En-tête : nom bien lisible, feuille du logo plus grande */
+:root { --header-h: 82px; }
+.brand-mark { width: 38px; height: 48px; }
+.brand-name { font-family: var(--font); font-weight: 600; font-size: 1.45rem; letter-spacing: -.01em; }
+.brand-sub { font-size: .82rem; color: var(--sarcelle); font-weight: 500; margin-top: 5px; }
+.main-nav a:not(.btn) { font-weight: 500; font-size: 1.02rem; }
+.site-footer .brand-name { font-family: var(--font); font-weight: 600; }
+
+/* Bloc d'arrivée : panneau vert profond avec le nom, grande photo de mezzes */
+.intro { display: grid; grid-template-columns: 1fr 1fr; min-height: min(calc(100svh - var(--header-h)), 720px); background: var(--sarcelle-fonce); color: var(--blanc); }
+.intro-panel { display: flex; align-items: center; padding: clamp(40px, 6vw, 80px) clamp(28px, 5vw, 72px) clamp(40px, 6vw, 80px) max(20px, calc((100vw - var(--container)) / 2)); }
+.intro-inner { max-width: 560px; }
+.intro-kind { display: inline-block; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: var(--citron); color: var(--nuit); font-weight: 600; font-size: .95rem; }
+.intro h1 { color: var(--blanc); font-size: clamp(3rem, 6vw, 5.4rem); font-weight: 600; line-height: .98; letter-spacing: -.02em; margin-bottom: 22px; }
+.intro-lead { font-size: 1.2rem; color: #d7e9e4; max-width: 34ch; margin-bottom: 30px; }
+.intro .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.intro-facts { list-style: none; margin: 30px 0 0; padding: 22px 0 0; border-top: 1px solid rgba(255,255,255,.2); display: grid; gap: 8px; color: #d7e9e4; font-size: .98rem; }
+.intro-facts li { display: flex; align-items: center; gap: 10px; }
+.intro-facts svg:not(.stars svg) { width: 18px; height: 18px; color: var(--citron); }
+.intro .status-dot { color: var(--blanc); }
+.intro .stars { color: var(--citron); }
+.intro-photo { margin: 0; position: relative; overflow: hidden; }
+.intro-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* La vitrine devient la section suivante */
+.vitrine-title { font-size: 1.4rem; font-weight: 500; }
+
+@media (max-width: 900px) {
+  :root { --header-h: 70px; }
+  .brand-mark { width: 30px; height: 38px; }
+  .brand-name { font-size: 1.2rem; }
+  .brand-sub { font-size: .72rem; }
+  .intro { grid-template-columns: 1fr; min-height: 0; }
+  .intro-photo { order: -1; height: 34svh; min-height: 220px; }
+  .intro-panel { padding: 26px 20px 30px; }
+  .intro-kind { font-size: .85rem; margin-bottom: 12px; }
+  .intro h1 { font-size: clamp(2.5rem, 11.5vw, 3.4rem); margin-bottom: 12px; }
+  .intro-lead { font-size: 1.02rem; margin-bottom: 0; }
+  .intro .hero-actions { display: none; }      /* « Appeler » et « La carte » sont dans la barre du bas */
+  .intro-facts { margin-top: 18px; padding-top: 16px; font-size: .93rem; }
+  .hero { padding-top: 28px; }
+}
