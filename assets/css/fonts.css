@@ -9,3 +9,8 @@
   font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500 600; font-display: swap;
   src: url("../fonts/cormorant-garamond.woff2") format("woff2");
 }
+/* Mots arabes au-dessus de certains titres (Aref Ruqaa, calligraphie ruq'ah, SIL OFL 1.1, limitée aux lettres utilisées) */
+@font-face {
+  font-family: "Aref Ruqaa"; font-style: normal; font-weight: 700; font-display: swap;
+  src: url("../fonts/aref-ruqaa.woff2") format("woff2");
+}

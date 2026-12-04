@@ -105,8 +105,8 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:image" content="assets/img/site/hero-mezzes.webp">
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=10">
+<link rel="stylesheet" href="assets/css/fonts.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=13">
 {THEME_JS}
 {extra}
 </head>
@@ -314,6 +314,7 @@ def build_index():
     <div class="intro-panel">
       <div class="intro-inner">
         <p class="intro-kind">Restaurant et traiteur libanais · Santeny</p>
+        <p class="ar" lang="ar" dir="rtl" aria-hidden="true">أهلا وسهلا</p>
         <h1 id="hero-titre">Le Domaine Libanais</h1>
         <p class="intro-lead">Mezzes, grillades et pâtisseries du Liban, préparés par un chef qui cuisine depuis plus de trente ans. Sur place, à emporter ou livrés chez vous.</p>
         <div class="hero-actions">
@@ -348,6 +349,7 @@ def build_index():
     <div class="container">
       <div class="section-head section-head--split">
         <div>
+          <p class="ar" lang="ar" dir="rtl" aria-hidden="true">قائمة الطعام</p>
           <h2 id="index-titre">La carte, rubrique par rubrique</h2>
           <p>Près de 60 plats, du mezze au dessert, et une large part végétarienne.</p>
         </div>
@@ -367,6 +369,7 @@ def build_index():
     <div class="split-panel">
       <div class="split-inner">
         <p class="pill">À Santeny depuis 2021</p>
+        <p class="ar" lang="ar" dir="rtl" aria-hidden="true">مطبخ لبناني</p>
         <h2 id="maison-titre">Une cuisine du Liban</h2>
         <p class="split-lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
         <p>Sa carte mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
@@ -382,6 +385,7 @@ def build_index():
     <div class="container">
       <div class="band-head">
         <p class="pill">Au centre commercial du Domaine</p>
+        <p class="ar" lang="ar" dir="rtl" aria-hidden="true">صحتين</p>
         <h2 id="salle-titre">Sur place, à emporter ou livré</h2>
         <p>Une salle claire aux murs vert d'eau, des photos anciennes du Liban et la vitrine des mezzes au centre.</p>
       </div>
@@ -442,6 +446,7 @@ def build_index():
     <div class="split-panel">
       <div class="split-inner">
         <p class="pill pill--dark">Traiteur</p>
+        <p class="ar" lang="ar" dir="rtl" aria-hidden="true">أفراح ومناسبات</p>
         <h2 id="traiteur-titre">Vos événements, nos mezzes</h2>
         <p class="split-lead">Anniversaire, repas de famille, fête d'entreprise ou buffet : nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
         <p>Appelez-nous avec le nombre d'invités et la date, on s'occupe du reste.</p>
@@ -598,6 +603,7 @@ def build_carte():
     <div class="container menu-hero-grid">
       <div>
         <p class="kicker">La carte</p>
+        <p class="ar" lang="ar" dir="rtl" aria-hidden="true">قائمة الطعام</p>
         <h1>Mezzes, grillades et douceurs.</h1>
         <p>Une carte évolutive qui mêle authenticité et originalité. Sur place, à emporter ou en livraison. Prix nets en euros.</p>
       </div>

@@ -831,3 +831,18 @@ h3, .info-panel h3 { font-size: 1.75rem; }
   .band--sable .band-head h2 { font-size: clamp(2.5rem, 11vw, 3.2rem); }
 }
 .band-head .pill { color: var(--papier); font-size: .95rem; margin-bottom: 18px; }
+
+/* Touches libanaises : un mot en arabe, calligraphié, au-dessus de certains titres */
+.ar { font-family: "Aref Ruqaa", "Geeza Pro", "Arabic Typesetting", serif; font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.2; color: var(--grenade); margin: 0 0 6px; direction: rtl; text-align: left; unicode-bidi: isolate; }
+.intro .ar, .band--dark .ar, .menu-index .ar, .split--citron .ar { color: var(--citron); }
+.intro .ar { font-size: clamp(2rem, 3.2vw, 2.8rem); margin-bottom: 4px; }
+.split--menthe .ar { color: var(--sarcelle-fonce); }
+.vitrine .ar { font-size: 1.6rem; margin-bottom: 0; }
+.split-inner > p.ar, .band-head p.ar, .section-head p.ar { font-size: clamp(1.9rem, 3vw, 2.6rem); margin: 4px 0 6px; }
+.split--menthe .split-inner > p.ar { color: var(--grenade); }
+.split--citron .split-inner > p.ar { color: var(--citron); }
+.band-head p.ar, .band--sable .band-head p.ar { color: var(--grenade); }
+.menu-index .section-head p.ar { color: var(--citron); }
+/* (plus spécifique que les règles de paragraphe des panneaux) */
+.split .split-inner > p.ar:not(.pill), .band .band-head > p.ar:not(.pill) { font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.2; margin: 4px 0 6px; color: var(--grenade); }
+.split--citron .split-inner > p.ar:not(.pill) { color: var(--citron); }
