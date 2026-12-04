@@ -80,9 +80,9 @@ VEG_BADGE = f'<span class="veg-badge" title="Végétarien">{icon("leaf")}<span c
 # --------------------------------------------------------------------------
 NAV = [
     ("index.html#maison", "La maison", "home"),
-    ("index.html#signatures", "Nos mezzes", "home"),
+    ("index.html#formules", "Formules", "home"),
     ("index.html#traiteur", "Traiteur", "home"),
-    ("index.html#infos", "Horaires & accès", "home"),
+    ("index.html#infos", "Horaires et accès", "home"),
 ]
 
 

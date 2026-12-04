@@ -112,7 +112,7 @@ strong { font-weight: 600; }
 .vitrine { position: relative; }
 .vitrine-glass {
   background: var(--menthe); border-radius: 28px 28px 0 0; padding: 22px 22px 26px;
-  border-top: 6px solid var(--sarcelle);
+  border: 2px solid var(--sarcelle); border-bottom: 0;
 }
 .vitrine-title { margin: 0 0 14px; font-size: .95rem; font-weight: 500; color: var(--sarcelle-fonce); display: flex; align-items: center; gap: 10px; }
 .vitrine-title::after { content: ""; flex: 1; height: 1px; background: rgba(28, 83, 74, .25); }
@@ -246,7 +246,9 @@ strong { font-weight: 600; }
 /* ==========================================================================
    Page carte
    ========================================================================== */
-.menu-hero { padding: clamp(44px, 5vw, 76px) 0 clamp(36px, 4vw, 56px); background: var(--menthe); border-bottom: 6px solid var(--sarcelle); }
+.menu-hero { padding: clamp(44px, 5vw, 76px) 0 clamp(36px, 4vw, 56px); background: var(--menthe); position: relative; }
+.menu-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: url("../img/tile.svg") repeat-x left center / 22px 22px; }
+.menu-hero { padding-bottom: calc(clamp(36px, 4vw, 56px) + 22px); }
 .menu-hero-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 40px; align-items: end; }
 .menu-hero .kicker { font-size: 1rem; color: var(--sarcelle-fonce); font-weight: 500; margin: 0 0 10px; }
 .menu-hero p { color: var(--sarcelle-fonce); max-width: 52ch; font-size: 1.1rem; }
@@ -271,7 +273,7 @@ strong { font-weight: 600; }
 .menu-section-head { margin-bottom: 26px; }
 .menu-section-head h2 { margin: 0; }
 .menu-section-head p { margin: 8px 0 0; color: var(--gris); }
-.featured-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; padding: 18px; background: var(--menthe); border-radius: 22px 22px var(--r) var(--r); border-top: 5px solid var(--sarcelle); }
+.featured-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; padding: 18px; background: var(--menthe); border-radius: var(--r); }
 .featured { display: flex; flex-direction: column; background: var(--blanc); border-radius: var(--r); overflow: hidden; }
 .featured figure { margin: 0; aspect-ratio: 4 / 3; overflow: hidden; }
 .featured img { width: 100%; height: 100%; object-fit: cover; }
@@ -307,7 +309,7 @@ strong { font-weight: 600; }
 .wine-table thead th { font-weight: 500; font-size: .93rem; color: var(--gris); }
 .wine-table .num { text-align: right; width: 90px; }
 .wine-table tbody th { font-weight: 500; font-size: 1.1rem; }
-.callout { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 18px 20px; background: var(--lait); border-left: 4px solid var(--sarcelle); border-radius: 0 var(--r) var(--r) 0; }
+.callout { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 18px 20px; background: var(--lait); border-radius: var(--r); }
 .callout svg { width: 22px; height: 22px; flex: none; margin-top: 2px; color: var(--sarcelle); }
 .callout p { margin: 0; }
 
