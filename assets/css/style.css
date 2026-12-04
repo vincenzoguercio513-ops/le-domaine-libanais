@@ -818,3 +818,16 @@ h3, .info-panel h3 { font-size: 1.75rem; }
 .idx-tile--small a, .idx-tile--small a:hover { background: var(--papier); color: var(--nuit); }
 .idx-tile--small .idx-title { color: var(--nuit); }
 .idx-tile--small .idx-meta { color: var(--gris); }
+
+/* « Sur place, à emporter ou livré » : fond sable plus marqué, cartes claires, titre plus grand et plus foncé */
+.band--sable { background: var(--sable); }
+.band--sable .band-head h2 { color: var(--nuit); font-size: clamp(2.9rem, 5.6vw, 4.8rem); line-height: .98; margin-bottom: 18px; }
+.band--sable .band-head p:not(.pill) { color: #3f4f4a; font-size: 1.18rem; }
+.band--sable .card a { background: var(--papier); box-shadow: 0 0 0 1px #ddcfb7; }
+.band--sable .card a:hover { box-shadow: 0 0 0 3px var(--grenade); }
+.band--sable .card-title { color: var(--nuit); }
+.band--sable .card-text { color: #3f4f4a; }
+@media (max-width: 900px) {
+  .band--sable .band-head h2 { font-size: clamp(2.5rem, 11vw, 3.2rem); }
+}
+.band-head .pill { color: var(--papier); font-size: .95rem; margin-bottom: 18px; }

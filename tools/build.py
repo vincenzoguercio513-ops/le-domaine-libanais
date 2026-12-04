@@ -106,7 +106,7 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=10">
 {THEME_JS}
 {extra}
 </head>
@@ -167,7 +167,7 @@ def footer():
   <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}Appeler</a>
   <a class="btn btn-primary" href="carte.html">{icon("menu")}La carte</a>
 </div>
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>
 """
@@ -378,9 +378,10 @@ def build_index():
     </div>
   </section>
 
-  <section class="band band--light" aria-labelledby="salle-titre">
+  <section class="band band--sable" aria-labelledby="salle-titre">
     <div class="container">
       <div class="band-head">
+        <p class="pill">Au centre commercial du Domaine</p>
         <h2 id="salle-titre">Sur place, à emporter ou livré</h2>
         <p>Une salle claire aux murs vert d'eau, des photos anciennes du Liban et la vitrine des mezzes au centre.</p>
       </div>
