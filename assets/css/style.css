@@ -857,3 +857,6 @@ h3, .info-panel h3 { font-size: 1.5rem; }
   .idx-title { font-size: 1.1rem; }
   .card-title, .card--offer .card-title { font-size: 1.25rem; }
 }
+
+/* Jaune repris de l'huile d'olive sur la photo de l'accueil */
+:root { --citron: #e2d229; }

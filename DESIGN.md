@@ -13,7 +13,7 @@ colors:
   ink: "#10302b"
   muted: "#4d625d"
   sauge: "#8a9a83"        # logo, suspensions, végétarien
-  citron: "#f4d46a"       # étiquettes de prix (citronnade de Batroun)
+  citron: "#e2d229"       # étiquettes de prix (citronnade de Batroun)
   ligne: "#d3e2dd"
 typography:
   display:
@@ -61,7 +61,7 @@ L'idée structurante : **la vitrine**. Les plats sont posés sur des plateaux av
 - **Menthe (#d7ece7)** : les murs vert d'eau ; fond de la vitrine et des encadrés.
 - **Sarcelle (#2a7c6f)** : un seul rôle, l'action (boutons, liens actifs). 4,9:1 avec le blanc.
 - **Ink (#10302b)** : texte, plus de 13:1 sur blanc. **Muted (#4d625d)** : texte secondaire, environ 6,3:1.
-- **Citron (#f4d46a)** : un seul rôle, l'étiquette de prix (et le jour courant dans les horaires). Texte ink dessus.
+- **Jaune (#e2d229)** : repris de l'huile d'olive sur la photo de l'accueil ; étiquette de l'accueil et étoiles. Texte ink dessus.
 - **Sauge (#8a9a83)** : logo et repère végétarien uniquement.
 
 ## Typography
