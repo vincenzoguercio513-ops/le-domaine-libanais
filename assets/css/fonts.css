@@ -4,7 +4,7 @@
   font-family: "Jost"; font-style: normal; font-weight: 300 700; font-display: swap;
   src: url("../fonts/jost.woff2") format("woff2");
 }
-/* Réservée au nom dans le logo */
+/* Logo et titres */
 @font-face {
   font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500 600; font-display: swap;
   src: url("../fonts/cormorant-garamond.woff2") format("woff2");

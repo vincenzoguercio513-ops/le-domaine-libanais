@@ -736,3 +736,80 @@ h2, h3 { font-weight: 600; letter-spacing: -.02em; }
 @media (max-width: 420px) {
   .card-grid--4 { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   Ambiance plus chaleureuse : fond crème, rouge grenade pour les boutons
+   et les prix, Cormorant Garamond (celle du logo) pour les titres,
+   vert foncé gardé pour le texte et les grands panneaux
+   ========================================================================== */
+:root {
+  --creme: #f7f1e6;          /* fond principal */
+  --sable: #efe4d2;          /* encadrés et cartes sur fond crème */
+  --papier: #fffaf2;         /* cartes sur fond vert foncé */
+  --grenade: #a3243b;        /* boutons et prix */
+  --grenade-fonce: #7d1a2c;
+  --ligne: #e2d6c2;
+  --font-titre: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+/* Fonds */
+body, .site-header, .menu-toolbar, .band--light, #infos.band--light, .salle { background: var(--creme); }
+.menu-section:nth-of-type(even) { background: var(--sable); }
+@media (max-width: 900px) {
+  .main-nav, .mobile-bar { background: var(--creme); }
+}
+.idx-tile a, .card a, .featured, .tray a { background: var(--papier); }
+.band--light .card a, .info-panel { background: var(--sable); }
+.info-panel .chip-list li, .info-panel .map-frame, .map-frame { background: var(--creme); }
+.info-panel .hours th, .info-panel .hours td { border-color: #ddcfb7; }
+
+/* Titres en Cormorant Garamond : plus grands, car l'œil est plus petit que Jost */
+h1, h2, h3, .idx-title, .card-title, .vitrine-title, .board-name {
+  font-family: var(--font-titre); font-weight: 600; letter-spacing: -.005em;
+}
+.intro h1 { font-size: clamp(3.4rem, 6.8vw, 6.2rem); line-height: .95; letter-spacing: -.01em; }
+.split h2 { font-size: clamp(2.8rem, 5.2vw, 4.6rem); line-height: .98; }
+.band-head h2, .menu-index h2 { font-size: clamp(2.6rem, 4.8vw, 4.2rem); line-height: 1; }
+.menu-section-head h2 { font-size: clamp(2.1rem, 3.4vw, 2.9rem); }
+h3, .info-panel h3 { font-size: 1.75rem; }
+.idx-title { font-size: 1.5rem; }
+.card-title, .card--offer .card-title { font-size: 1.75rem; line-height: 1.05; }
+.menu-item h3 { font-size: 1.35rem; }
+.featured h3 { font-size: 1.4rem; }
+.vitrine-title { font-size: 1.7rem; }
+
+/* Boutons : grenade */
+.btn-primary { background: var(--grenade); color: var(--papier); }
+.btn-primary:hover { background: var(--grenade-fonce); }
+.btn-ghost { border-color: var(--grenade); color: var(--grenade-fonce); }
+.btn-ghost:hover { background: #f3e1dc; }
+.btn-light { background: var(--papier); color: var(--grenade-fonce); }
+.btn-light:hover { background: var(--sable); }
+.menu-index .btn-ghost { border-color: rgba(255,255,255,.7); color: var(--blanc); }
+
+/* Prix : grenade */
+.price { color: var(--grenade); }
+.tray .price, .idx-price, .card--offer .card-price { background: var(--grenade); color: var(--papier); }
+.card--offer .card-price small { color: inherit; }
+
+/* Étiquettes et survol */
+.pill { background: var(--grenade); color: var(--papier); }
+.pill--dark { background: var(--nuit); color: var(--papier); }
+.pill--status { background: var(--sable); color: var(--nuit); }
+.card-tag { background: var(--sable); color: var(--grenade-fonce); }
+.idx-tile a:hover, .card a:hover { box-shadow: 0 0 0 3px var(--grenade); }
+.band--dark .card a:hover, .menu-index .idx-tile a:hover { box-shadow: 0 0 0 3px var(--papier); }
+.tray a:hover { box-shadow: 0 0 0 2px var(--grenade); }
+
+/* Traiteur : panneau grenade au lieu du jaune */
+.split--citron { background: var(--grenade); color: var(--papier); }
+.split--citron h2, .split--citron .split-lead { color: var(--papier); }
+.split--citron .split-inner > p:not(.pill):not(.split-lead) { color: #f1d6d6; }
+.split--citron .pill--dark { background: var(--papier); color: var(--grenade-fonce); }
+.split--citron .btn-dark { background: var(--papier); color: var(--grenade-fonce); }
+.split--citron .btn-dark:hover { background: var(--sable); }
+.split--citron .btn-outline-dark { border-color: rgba(255,250,242,.75); color: var(--papier); }
+.split--citron .btn-outline-dark:hover { background: rgba(255,255,255,.1); }
+
+/* Jour courant dans les horaires */
+.info-panel .hours tr.is-today th, .info-panel .hours tr.is-today td { background: var(--grenade); color: var(--papier); }

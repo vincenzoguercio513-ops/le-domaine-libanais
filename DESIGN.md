@@ -3,7 +3,9 @@ version: alpha
 name: Le Domaine Libanais
 description: Site du restaurant et traiteur libanais de Santeny, pour les habitants du coin qui veulent voir les plats, les prix et appeler ; il doit donner l'impression d'entrer dans la salle, claire et généreuse.
 colors:
-  ground: "#ffffff"       # murs blancs de la salle
+  ground: "#f7f1e6"       # crème, fond principal (choix du client)
+  sable: "#efe4d2"        # encadrés et cartes sur crème
+  grenade: "#a3243b"      # boutons et prix (choix du client)
   lait: "#f5f8f6"         # sections alternées
   menthe: "#d7ece7"       # murs vert d'eau, vitrine
   sarcelle: "#2a7c6f"     # couleur de l'ancien site : actions
@@ -15,7 +17,7 @@ colors:
   ligne: "#d3e2dd"
 typography:
   display:
-    fontFamily: Jost
+    fontFamily: Cormorant Garamond
     fontSize: clamp(2.6rem, 5.2vw, 4.6rem)
     fontWeight: 500
     letterSpacing: -0.015em
@@ -25,7 +27,7 @@ typography:
     lineHeight: 1.6
   logo:
     fontFamily: Cormorant Garamond
-    note: réservée au nom dans le logo
+    note: logo et tous les titres ; Jost pour le texte, les boutons et le nom dans l'en-tête
 rounded:
   tag: 4px
   photo: 14px
@@ -37,13 +39,13 @@ spacing:
   lg: clamp(68px, 8vw, 112px)
 components:
   button-primary:
-    backgroundColor: "{colors.sarcelle}"
+    backgroundColor: "{colors.grenade}"
     textColor: "{colors.ground}"
     rounded: "{rounded.button}"
     padding: 12px 24px
   price-tag:
-    backgroundColor: "{colors.citron}"
-    textColor: "{colors.ink}"
+    backgroundColor: "{colors.grenade}"
+    textColor: "{colors.ground}"
     rounded: "{rounded.tag}"
 ---
 
@@ -89,4 +91,6 @@ Tout est à plat : aucune ombre portée. Le survol se marque par un contour sarc
 
 **Ne pas changer** : le logo (feuille sauge et nom en Cormorant), les prix et la carte (source : `tools/menu_data.py`).
 
-**Défauts refusés, à ne pas réintroduire** : crème et terre cuite, palette d'une seule teinte, sur-titres en capitales espacées, mot du titre mis en couleur, tirets cadratins, rangées de cartes identiques, étapes « 1-2-3 », traits de couleur sur le côté ou en haut des encadrés, cartes qui se soulèvent au survol, point de statut qui pulse, pied de page en quatre colonnes, flèches collées aux boutons, apparition en fondu sur chaque bloc.
+**Choix du client (décembre 2026)** : fond crème, rouge grenade pour les boutons et les prix, titres en Cormorant Garamond, vert foncé pour le texte et les grands panneaux. Le jaune citron reste pour les étoiles et la pastille de l'accueil.
+
+**Défauts refusés, à ne pas réintroduire** : palette d'une seule teinte, sur-titres en capitales espacées, mot du titre mis en couleur, tirets cadratins, rangées de cartes identiques, étapes « 1-2-3 », traits de couleur sur le côté ou en haut des encadrés, cartes qui se soulèvent au survol, point de statut qui pulse, pied de page en quatre colonnes, flèches collées aux boutons, apparition en fondu sur chaque bloc.
