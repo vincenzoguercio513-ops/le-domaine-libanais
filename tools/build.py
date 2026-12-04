@@ -106,7 +106,7 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 {THEME_JS}
 {extra}
 </head>
@@ -167,7 +167,7 @@ def footer():
   <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}Appeler</a>
   <a class="btn btn-primary" href="carte.html">{icon("menu")}La carte</a>
 </div>
-<script src="assets/js/main.js?v=7" defer></script>
+<script src="assets/js/main.js?v=8" defer></script>
 </body>
 </html>
 """

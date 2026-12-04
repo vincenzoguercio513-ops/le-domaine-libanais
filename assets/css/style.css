@@ -813,3 +813,8 @@ h3, .info-panel h3 { font-size: 1.75rem; }
 
 /* Jour courant dans les horaires */
 .info-panel .hours tr.is-today th, .info-panel .hours tr.is-today td { background: var(--grenade); color: var(--papier); }
+
+/* Petites tuiles sans photo (à-côtés, sauces, boissons...) : texte foncé lisible sur fond clair */
+.idx-tile--small a, .idx-tile--small a:hover { background: var(--papier); color: var(--nuit); }
+.idx-tile--small .idx-title { color: var(--nuit); }
+.idx-tile--small .idx-meta { color: var(--gris); }
