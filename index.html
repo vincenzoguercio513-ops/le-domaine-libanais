@@ -14,7 +14,7 @@
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script>document.documentElement.classList.replace('no-js','js');</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Le Domaine Libanais", "image": "assets/img/site/hero-mezzes.webp", "servesCuisine": ["Libanaise", "Méditerranéenne"], "priceRange": "€€", "telephone": "+33182380106", "email": "ledomainelibanais@gmail.com", "address": {"@type": "PostalAddress", "streetAddress": "13 rue du Rocher, Centre commercial du Domaine", "postalCode": "94440", "addressLocality": "Santeny", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 48.7274, "longitude": 2.5739}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "14:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:00"}], "hasMenu": "carte.html", "sameAs": ["https://www.facebook.com/domainelibanais", "https://www.instagram.com/ledomainelibanais/"]}</script>
 </head>
@@ -120,77 +120,108 @@
     </div>
   </section>
 
-  <section class="section batroun" id="maison" aria-labelledby="maison-titre">
-    <div class="container batroun-grid">
-      <figure class="batroun-photo">
-        <img src="assets/img/site/batroun-port.webp" alt="Le vieux port de Batroun, sur la côte nord du Liban, au coucher du soleil" width="960" height="640" loading="lazy" decoding="async">
-        <figcaption>Le vieux port de Batroun, au nord du Liban</figcaption>
-      </figure>
-      <div class="batroun-copy">
-        <h2 id="maison-titre">Une cuisine du Liban, servie à Santeny depuis 2021</h2>
-        <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
-        <p>Sa carte évolue au fil du temps et mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
-        <blockquote class="menu-quote">
-          <p>Citronnade de Batroun, <em>la citronnade de ma ville</em>.</p>
+  <section class="split split--menthe" id="maison" aria-labelledby="maison-titre">
+    <figure class="split-photo">
+      <img src="assets/img/site/batroun-port.webp" alt="Le vieux port de Batroun, sur la côte nord du Liban, au coucher du soleil" width="960" height="640" loading="lazy" decoding="async">
+      <figcaption>Le vieux port de Batroun, au nord du Liban</figcaption>
+    </figure>
+    <div class="split-panel">
+      <div class="split-inner">
+        <p class="pill">À Santeny depuis 2021</p>
+        <h2 id="maison-titre">Une cuisine du Liban</h2>
+        <p class="split-lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
+        <p>Sa carte mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
+        <blockquote class="quote-card">
+          <p>« Citronnade de Batroun, la citronnade de ma ville »</p>
           <cite>Sur la carte, rubrique boissons, 5 €</cite>
         </blockquote>
       </div>
     </div>
   </section>
 
-  <section class="section salle" aria-labelledby="salle-titre">
-    <div class="container salle-grid">
-      <div class="salle-copy">
-        <h2 id="salle-titre">La salle de Santeny</h2>
-        <p>Murs vert d'eau, photos anciennes du Liban, carreaux de ciment au sol et la vitrine des mezzes au centre. On y mange sur place, on y passe prendre à emporter, ou on se fait livrer.</p>
-        <ul class="salle-list">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg><span><strong>Sur place</strong>Salle et terrasse</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span><strong>À emporter</strong>Commande par téléphone</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span><strong>Livraison</strong>Santeny et 5 communes voisines</span></li>
-        </ul>
-      </div>
-      <div class="salle-photos">
-        <figure class="salle-main"><img src="assets/img/site/salle.webp" alt="La salle du Domaine Libanais : vitrine de mezzes, tables blanches et photos anciennes du Liban" width="1379" height="1400" loading="lazy" decoding="async"></figure>
-        <figure class="salle-side"><img src="assets/img/site/mouhallabieh-maison.webp" alt="Mouhallabieh maison aux éclats de pistache" width="800" height="1000" loading="lazy" decoding="async"></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section formules" id="formules" aria-labelledby="formules-titre">
+  <section class="band band--light" aria-labelledby="salle-titre">
     <div class="container">
-      <div class="section-head">
-        <h2 id="formules-titre">Formules et menus du midi</h2>
-        <p>Menus du midi du lundi au vendredi, hors jours fériés et week-end.</p>
+      <div class="band-head">
+        <h2 id="salle-titre">Sur place, à emporter ou livré</h2>
+        <p>Une salle claire aux murs vert d'eau, des photos anciennes du Liban et la vitrine des mezzes au centre.</p>
       </div>
-      <ul class="board">
-        <li><span class="board-name">Formule pour 2</span><span class="board-desc">4 mezzes froides et 3 paires de mezzes chaudes</span><span class="price">35<small> €</small></span></li>
-        <li><span class="board-name">Formule pour 4</span><span class="board-desc">6 mezzes froides et 6 paires de mezzes chaudes</span><span class="price">60<small> €</small></span></li>
-        <li><span class="board-name">Menu sandwich, le midi</span><span class="board-desc">Un sandwich, une mezze et une boisson ou un baklawa</span><span class="price"><small>dès </small>12<small> €</small></span></li>
-        <li><span class="board-name">Menu assiette, le midi</span><span class="board-desc">Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</span><span class="price"><small>dès </small>16,5<small> €</small></span></li>
+      <ul class="card-grid card-grid--3">
+        <li class="card"><a href="#infos">
+          <span class="card-pic"><img src="assets/img/site/salle.webp" alt="La salle du Domaine Libanais : vitrine de mezzes, tables blanches et photos anciennes du Liban" width="1379" height="1400" loading="lazy" decoding="async"></span>
+          <span class="card-body"><span class="card-title">Sur place</span><span class="card-text">Salle et terrasse, du lundi au samedi</span></span>
+        </a></li>
+        <li class="card"><a href="tel:+33182380106">
+          <span class="card-pic"><img src="assets/img/plats/falafel.webp" alt="Assiette de falafels" width="800" height="600" loading="lazy" decoding="async"></span>
+          <span class="card-body"><span class="card-title">À emporter</span><span class="card-text">Commandez par téléphone, c'est prêt à votre arrivée</span></span>
+        </a></li>
+        <li class="card"><a href="#infos">
+          <span class="card-pic"><img src="assets/img/plats/mezzes.webp" alt="Assortiment de mezzes libanais" width="800" height="600" loading="lazy" decoding="async"></span>
+          <span class="card-body"><span class="card-title">Livraison</span><span class="card-text">Santeny et cinq communes voisines</span></span>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section traiteur" id="traiteur" aria-labelledby="traiteur-titre">
-    <div class="container traiteur-grid">
-      <div>
-        <h2 id="traiteur-titre">Traiteur pour vos événements</h2>
-        <p>Anniversaire, repas de famille, fête d'entreprise, buffet : appelez-nous avec le nombre d'invités et la date, nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="tel:+33182380106"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler le traiteur</a>
-          <a class="btn btn-ghost" href="mailto:ledomainelibanais@gmail.com?subject=Demande%20traiteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Demander un devis</a>
-        </div>
+  <section class="band band--dark" id="formules" aria-labelledby="formules-titre">
+    <div class="container">
+      <div class="band-head">
+        <h2 id="formules-titre">Formules et menus du midi</h2>
+        <p>Les menus du midi sont servis du lundi au vendredi, hors jours fériés.</p>
       </div>
-      <figure class="traiteur-photo"><img src="assets/img/plats/mezzes-table.webp" alt="Plusieurs mezzes servis ensemble sur une table" width="800" height="600" loading="lazy" decoding="async"></figure>
+      <ul class="card-grid card-grid--4">
+        <li class="card card--offer"><a href="carte.html#formules">
+          <span class="card-tag">À partager</span>
+          <span class="card-title">Formule pour 2</span>
+          <span class="card-text">4 mezzes froides et 3 paires de mezzes chaudes</span>
+          <span class="card-price">35 €</span>
+        </a></li>
+        <li class="card card--offer"><a href="carte.html#formules">
+          <span class="card-tag">À partager</span>
+          <span class="card-title">Formule pour 4</span>
+          <span class="card-text">6 mezzes froides et 6 paires de mezzes chaudes</span>
+          <span class="card-price">60 €</span>
+        </a></li>
+        <li class="card card--offer"><a href="carte.html#menu-midi">
+          <span class="card-tag">Le midi</span>
+          <span class="card-title">Menu sandwich</span>
+          <span class="card-text">Un sandwich, une mezze et une boisson ou un baklawa</span>
+          <span class="card-price"><small>dès </small>12 €</span>
+        </a></li>
+        <li class="card card--offer"><a href="carte.html#menu-midi">
+          <span class="card-tag">Le midi</span>
+          <span class="card-title">Menu assiette</span>
+          <span class="card-text">Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</span>
+          <span class="card-price"><small>dès </small>16,5 €</span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="infos" aria-labelledby="infos-titre">
+  <section class="split split--citron split--reverse" id="traiteur" aria-labelledby="traiteur-titre">
+    <figure class="split-photo"><img src="assets/img/plats/mezzes-table.webp" alt="Plusieurs mezzes servis ensemble sur une table" width="800" height="600" loading="lazy" decoding="async"></figure>
+    <div class="split-panel">
+      <div class="split-inner">
+        <p class="pill pill--dark">Traiteur</p>
+        <h2 id="traiteur-titre">Vos événements, nos mezzes</h2>
+        <p class="split-lead">Anniversaire, repas de famille, fête d'entreprise ou buffet : nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
+        <p>Appelez-nous avec le nombre d'invités et la date, on s'occupe du reste.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="tel:+33182380106"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler le traiteur</a>
+          <a class="btn btn-outline-dark" href="mailto:ledomainelibanais@gmail.com?subject=Demande%20traiteur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--light" id="infos" aria-labelledby="infos-titre">
     <div class="container">
-      <h2 id="infos-titre">Horaires et accès</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Horaires</h3>
+      <div class="band-head band-head--split">
+        <h2 id="infos-titre">Horaires et accès</h2>
+        <p class="pill pill--status"><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></p>
+      </div>
+      <div class="info-panels">
+        <div class="info-panel">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Horaires</h3>
           <table class="hours" data-hours>
             <caption class="visually-hidden">Horaires d'ouverture</caption>
             <tbody>
@@ -204,8 +235,8 @@
             </tbody>
           </table>
         </div>
-        <div class="info-card">
-          <h3>Livraison</h3>
+        <div class="info-panel">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg>Livraison</h3>
           <p>Commandez par téléphone, nous livrons à :</p>
           <ul class="chip-list">
             <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
@@ -213,8 +244,8 @@
           <a class="btn btn-primary" href="tel:+33182380106"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Commander</a>
           <p class="small">Titres-restaurant acceptés. Parking du centre commercial.</p>
         </div>
-        <div class="info-card">
-          <h3>Nous trouver</h3>
+        <div class="info-panel">
+          <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Nous trouver</h3>
           <ul class="contact-list">
             <li><a href="https://www.google.com/maps/search/?api=1&query=Le+Domaine+Libanais+13+rue+du+Rocher+94440+Santeny" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>13 rue du Rocher, Centre commercial du Domaine<br>94440 Santeny</span></a></li>
             <li><a href="tel:+33182380106"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>01 82 38 01 06</span></a></li>
@@ -260,6 +291,6 @@
   <a class="btn btn-ghost" href="tel:+33182380106"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Appeler</a>
   <a class="btn btn-primary" href="carte.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>La carte</a>
 </div>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

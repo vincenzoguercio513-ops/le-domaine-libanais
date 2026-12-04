@@ -106,7 +106,7 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:locale" content="fr_FR">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 {THEME_JS}
 {extra}
 </head>
@@ -167,7 +167,7 @@ def footer():
   <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}Appeler</a>
   <a class="btn btn-primary" href="carte.html">{icon("menu")}La carte</a>
 </div>
-<script src="assets/js/main.js" defer></script>
+<script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>
 """
@@ -359,77 +359,108 @@ def build_index():
     </div>
   </section>
 
-  <section class="section batroun" id="maison" aria-labelledby="maison-titre">
-    <div class="container batroun-grid">
-      <figure class="batroun-photo">
-        {img("assets/img/site/batroun-port.webp", "Le vieux port de Batroun, sur la côte nord du Liban, au coucher du soleil", 960, 640)}
-        <figcaption>Le vieux port de Batroun, au nord du Liban</figcaption>
-      </figure>
-      <div class="batroun-copy">
-        <h2 id="maison-titre">Une cuisine du Liban, servie à Santeny depuis 2021</h2>
-        <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
-        <p>Sa carte évolue au fil du temps et mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
-        <blockquote class="menu-quote">
-          <p>Citronnade de Batroun, <em>la citronnade de ma ville</em>.</p>
+  <section class="split split--menthe" id="maison" aria-labelledby="maison-titre">
+    <figure class="split-photo">
+      {img("assets/img/site/batroun-port.webp", "Le vieux port de Batroun, sur la côte nord du Liban, au coucher du soleil", 960, 640)}
+      <figcaption>Le vieux port de Batroun, au nord du Liban</figcaption>
+    </figure>
+    <div class="split-panel">
+      <div class="split-inner">
+        <p class="pill">À Santeny depuis 2021</p>
+        <h2 id="maison-titre">Une cuisine du Liban</h2>
+        <p class="split-lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
+        <p>Sa carte mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
+        <blockquote class="quote-card">
+          <p>« Citronnade de Batroun, la citronnade de ma ville »</p>
           <cite>Sur la carte, rubrique boissons, 5 €</cite>
         </blockquote>
       </div>
     </div>
   </section>
 
-  <section class="section salle" aria-labelledby="salle-titre">
-    <div class="container salle-grid">
-      <div class="salle-copy">
-        <h2 id="salle-titre">La salle de Santeny</h2>
-        <p>Murs vert d'eau, photos anciennes du Liban, carreaux de ciment au sol et la vitrine des mezzes au centre. On y mange sur place, on y passe prendre à emporter, ou on se fait livrer.</p>
-        <ul class="salle-list">
-          <li>{icon("utensils")}<span><strong>Sur place</strong>Salle et terrasse</span></li>
-          <li>{icon("bag")}<span><strong>À emporter</strong>Commande par téléphone</span></li>
-          <li>{icon("truck")}<span><strong>Livraison</strong>Santeny et 5 communes voisines</span></li>
-        </ul>
-      </div>
-      <div class="salle-photos">
-        <figure class="salle-main">{img("assets/img/site/salle.webp", "La salle du Domaine Libanais : vitrine de mezzes, tables blanches et photos anciennes du Liban", 1379, 1400)}</figure>
-        <figure class="salle-side">{img("assets/img/site/mouhallabieh-maison.webp", "Mouhallabieh maison aux éclats de pistache", 800, 1000)}</figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="section formules" id="formules" aria-labelledby="formules-titre">
+  <section class="band band--light" aria-labelledby="salle-titre">
     <div class="container">
-      <div class="section-head">
-        <h2 id="formules-titre">Formules et menus du midi</h2>
-        <p>Menus du midi du lundi au vendredi, hors jours fériés et week-end.</p>
+      <div class="band-head">
+        <h2 id="salle-titre">Sur place, à emporter ou livré</h2>
+        <p>Une salle claire aux murs vert d'eau, des photos anciennes du Liban et la vitrine des mezzes au centre.</p>
       </div>
-      <ul class="board">
-        <li><span class="board-name">Formule pour 2</span><span class="board-desc">4 mezzes froides et 3 paires de mezzes chaudes</span>{price("35")}</li>
-        <li><span class="board-name">Formule pour 4</span><span class="board-desc">6 mezzes froides et 6 paires de mezzes chaudes</span>{price("60")}</li>
-        <li><span class="board-name">Menu sandwich, le midi</span><span class="board-desc">Un sandwich, une mezze et une boisson ou un baklawa</span><span class="price"><small>dès </small>12<small> €</small></span></li>
-        <li><span class="board-name">Menu assiette, le midi</span><span class="board-desc">Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</span><span class="price"><small>dès </small>16,5<small> €</small></span></li>
+      <ul class="card-grid card-grid--3">
+        <li class="card"><a href="#infos">
+          <span class="card-pic">{img("assets/img/site/salle.webp", "La salle du Domaine Libanais : vitrine de mezzes, tables blanches et photos anciennes du Liban", 1379, 1400)}</span>
+          <span class="card-body"><span class="card-title">Sur place</span><span class="card-text">Salle et terrasse, du lundi au samedi</span></span>
+        </a></li>
+        <li class="card"><a href="{SITE['phone_href']}">
+          <span class="card-pic">{img("assets/img/plats/falafel.webp", "Assiette de falafels", 800, 600)}</span>
+          <span class="card-body"><span class="card-title">À emporter</span><span class="card-text">Commandez par téléphone, c'est prêt à votre arrivée</span></span>
+        </a></li>
+        <li class="card"><a href="#infos">
+          <span class="card-pic">{img("assets/img/plats/mezzes.webp", "Assortiment de mezzes libanais", 800, 600)}</span>
+          <span class="card-body"><span class="card-title">Livraison</span><span class="card-text">Santeny et cinq communes voisines</span></span>
+        </a></li>
       </ul>
     </div>
   </section>
 
-  <section class="section traiteur" id="traiteur" aria-labelledby="traiteur-titre">
-    <div class="container traiteur-grid">
-      <div>
-        <h2 id="traiteur-titre">Traiteur pour vos événements</h2>
-        <p>Anniversaire, repas de famille, fête d'entreprise, buffet : appelez-nous avec le nombre d'invités et la date, nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
-          <a class="btn btn-ghost" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
-        </div>
+  <section class="band band--dark" id="formules" aria-labelledby="formules-titre">
+    <div class="container">
+      <div class="band-head">
+        <h2 id="formules-titre">Formules et menus du midi</h2>
+        <p>Les menus du midi sont servis du lundi au vendredi, hors jours fériés.</p>
       </div>
-      <figure class="traiteur-photo">{img("assets/img/plats/mezzes-table.webp", "Plusieurs mezzes servis ensemble sur une table", 800, 600)}</figure>
+      <ul class="card-grid card-grid--4">
+        <li class="card card--offer"><a href="carte.html#formules">
+          <span class="card-tag">À partager</span>
+          <span class="card-title">Formule pour 2</span>
+          <span class="card-text">4 mezzes froides et 3 paires de mezzes chaudes</span>
+          <span class="card-price">35 €</span>
+        </a></li>
+        <li class="card card--offer"><a href="carte.html#formules">
+          <span class="card-tag">À partager</span>
+          <span class="card-title">Formule pour 4</span>
+          <span class="card-text">6 mezzes froides et 6 paires de mezzes chaudes</span>
+          <span class="card-price">60 €</span>
+        </a></li>
+        <li class="card card--offer"><a href="carte.html#menu-midi">
+          <span class="card-tag">Le midi</span>
+          <span class="card-title">Menu sandwich</span>
+          <span class="card-text">Un sandwich, une mezze et une boisson ou un baklawa</span>
+          <span class="card-price"><small>dès </small>12 €</span>
+        </a></li>
+        <li class="card card--offer"><a href="carte.html#menu-midi">
+          <span class="card-tag">Le midi</span>
+          <span class="card-title">Menu assiette</span>
+          <span class="card-text">Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</span>
+          <span class="card-price"><small>dès </small>16,5 €</span>
+        </a></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="infos" aria-labelledby="infos-titre">
+  <section class="split split--citron split--reverse" id="traiteur" aria-labelledby="traiteur-titre">
+    <figure class="split-photo">{img("assets/img/plats/mezzes-table.webp", "Plusieurs mezzes servis ensemble sur une table", 800, 600)}</figure>
+    <div class="split-panel">
+      <div class="split-inner">
+        <p class="pill pill--dark">Traiteur</p>
+        <h2 id="traiteur-titre">Vos événements, nos mezzes</h2>
+        <p class="split-lead">Anniversaire, repas de famille, fête d'entreprise ou buffet : nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
+        <p>Appelez-nous avec le nombre d'invités et la date, on s'occupe du reste.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
+          <a class="btn btn-outline-dark" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--light" id="infos" aria-labelledby="infos-titre">
     <div class="container">
-      <h2 id="infos-titre">Horaires et accès</h2>
-      <div class="info-grid">
-        <div class="info-card">
-          <h3>Horaires</h3>
+      <div class="band-head band-head--split">
+        <h2 id="infos-titre">Horaires et accès</h2>
+        <p class="pill pill--status"><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></p>
+      </div>
+      <div class="info-panels">
+        <div class="info-panel">
+          <h3>{icon("clock")}Horaires</h3>
           <table class="hours" data-hours>
             <caption class="visually-hidden">Horaires d'ouverture</caption>
             <tbody>
@@ -443,8 +474,8 @@ def build_index():
             </tbody>
           </table>
         </div>
-        <div class="info-card">
-          <h3>Livraison</h3>
+        <div class="info-panel">
+          <h3>{icon("truck")}Livraison</h3>
           <p>Commandez par téléphone, nous livrons à :</p>
           <ul class="chip-list">
             <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
@@ -452,8 +483,8 @@ def build_index():
           <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
           <p class="small">Titres-restaurant acceptés. Parking du centre commercial.</p>
         </div>
-        <div class="info-card">
-          <h3>Nous trouver</h3>
+        <div class="info-panel">
+          <h3>{icon("pin")}Nous trouver</h3>
           <ul class="contact-list">
             <li><a href="{SITE['maps']}" target="_blank" rel="noopener">{icon("pin")}<span>{SITE['street']}, {SITE['complement']}<br>{SITE['city']}</span></a></li>
             <li><a href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a></li>

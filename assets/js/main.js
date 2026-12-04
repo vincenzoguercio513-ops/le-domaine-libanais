@@ -63,8 +63,7 @@
   var slots = [[11 * 60, 14 * 60], [18 * 60, 22 * 60]];
   var now = parisNow();
   var fmt = function (m) { return Math.floor(m / 60) + 'h' + (m % 60 ? String(m % 60).padStart(2, '0') : ''); };
-  var status = document.querySelector('[data-open-status]');
-  if (status) {
+  document.querySelectorAll('[data-open-status]').forEach(function (status) {
     var openDay = now.day !== 0;
     var current = openDay && slots.find(function (s) { return now.minutes >= s[0] && now.minutes < s[1]; });
     if (current) {
@@ -75,7 +74,7 @@
       if (next) status.textContent = 'Fermé · ouvre à ' + fmt(next[0]);
       else status.textContent = (now.day === 6 || now.day === 0) ? 'Fermé · ouvre lundi à 11h' : 'Fermé · ouvre demain à 11h';
     }
-  }
+  });
   var row = document.querySelector('[data-hours] tr[data-day="' + now.day + '"]');
   if (row) {
     row.classList.add('is-today');
