@@ -17,7 +17,7 @@ colors:
   ligne: "#d3e2dd"
 typography:
   display:
-    fontFamily: Cormorant Garamond
+    fontFamily: Rakkas
     fontSize: clamp(2.6rem, 5.2vw, 4.6rem)
     fontWeight: 500
     letterSpacing: -0.015em
@@ -91,6 +91,6 @@ Tout est à plat : aucune ombre portée. Le survol se marque par un contour sarc
 
 **Ne pas changer** : le logo (feuille sauge et nom en Cormorant), les prix et la carte (source : `tools/menu_data.py`).
 
-**Choix du client (décembre 2026)** : fond crème, rouge grenade pour les boutons et les prix, titres en Cormorant Garamond, vert foncé pour le texte et les grands panneaux. Le jaune citron reste pour les étoiles et la pastille de l'accueil.
+**Choix du client (décembre 2026)** : fond crème, rouge grenade pour les boutons et les prix, titres en Rakkas (lettres latines au dessin oriental ; Cormorant pour le logo et les noms de plats), vert foncé pour le texte et les grands panneaux. Le jaune citron reste pour les étoiles et la pastille de l'accueil.
 
 **Défauts refusés, à ne pas réintroduire** : palette d'une seule teinte, sur-titres en capitales espacées, mot du titre mis en couleur, tirets cadratins, rangées de cartes identiques, étapes « 1-2-3 », traits de couleur sur le côté ou en haut des encadrés, cartes qui se soulèvent au survol, point de statut qui pulse, pied de page en quatre colonnes, flèches collées aux boutons, apparition en fondu sur chaque bloc.

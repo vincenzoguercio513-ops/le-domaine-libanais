@@ -832,17 +832,28 @@ h3, .info-panel h3 { font-size: 1.75rem; }
 }
 .band-head .pill { color: var(--papier); font-size: .95rem; margin-bottom: 18px; }
 
-/* Touches libanaises : un mot en arabe, calligraphié, au-dessus de certains titres */
-.ar { font-family: "Aref Ruqaa", "Geeza Pro", "Arabic Typesetting", serif; font-weight: 700; font-size: clamp(1.7rem, 2.6vw, 2.3rem); line-height: 1.2; color: var(--grenade); margin: 0 0 6px; direction: rtl; text-align: left; unicode-bidi: isolate; }
-.intro .ar, .band--dark .ar, .menu-index .ar, .split--citron .ar { color: var(--citron); }
-.intro .ar { font-size: clamp(2rem, 3.2vw, 2.8rem); margin-bottom: 4px; }
-.split--menthe .ar { color: var(--sarcelle-fonce); }
-.vitrine .ar { font-size: 1.6rem; margin-bottom: 0; }
-.split-inner > p.ar, .band-head p.ar, .section-head p.ar { font-size: clamp(1.9rem, 3vw, 2.6rem); margin: 4px 0 6px; }
-.split--menthe .split-inner > p.ar { color: var(--grenade); }
-.split--citron .split-inner > p.ar { color: var(--citron); }
-.band-head p.ar, .band--sable .band-head p.ar { color: var(--grenade); }
-.menu-index .section-head p.ar { color: var(--citron); }
-/* (plus spécifique que les règles de paragraphe des panneaux) */
-.split .split-inner > p.ar:not(.pill), .band .band-head > p.ar:not(.pill) { font-size: clamp(1.9rem, 3vw, 2.6rem); line-height: 1.2; margin: 4px 0 6px; color: var(--grenade); }
-.split--citron .split-inner > p.ar:not(.pill) { color: var(--citron); }
+/* ==========================================================================
+   Titres au style libanais : Rakkas, des lettres latines dessinées
+   comme une enseigne orientale (pleins et déliés, empattements en goutte).
+   Les noms de plats de la carte restent en Cormorant pour la lecture.
+   ========================================================================== */
+:root { --font-titre: "Rakkas", "Cormorant Garamond", Georgia, serif; }
+h1, h2, h3, .idx-title, .card-title, .vitrine-title, .board-name {
+  font-family: var(--font-titre); font-weight: 400; letter-spacing: 0;
+}
+.menu-item h3, .featured h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; }
+.intro h1 { font-size: clamp(3rem, 6vw, 5.4rem); line-height: 1.02; }
+.split h2 { font-size: clamp(2.4rem, 4.4vw, 3.9rem); line-height: 1.05; }
+.band-head h2, .menu-index h2 { font-size: clamp(2.2rem, 4vw, 3.5rem); line-height: 1.08; }
+.band--sable .band-head h2 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); line-height: 1.05; }
+.menu-section-head h2 { font-size: clamp(1.8rem, 2.9vw, 2.5rem); }
+h3, .info-panel h3 { font-size: 1.5rem; }
+.idx-title { font-size: 1.28rem; }
+.card-title, .card--offer .card-title { font-size: 1.5rem; line-height: 1.12; }
+.vitrine-title { font-size: 1.5rem; }
+@media (max-width: 900px) {
+  .intro h1 { font-size: clamp(2.6rem, 11vw, 3.2rem); }
+  .split h2, .band--sable .band-head h2 { font-size: clamp(2.2rem, 9.5vw, 2.8rem); }
+  .idx-title { font-size: 1.1rem; }
+  .card-title, .card--offer .card-title { font-size: 1.25rem; }
+}
