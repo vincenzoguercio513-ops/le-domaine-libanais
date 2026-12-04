@@ -97,7 +97,7 @@ def head(title, desc, canonical, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#cfe3dc">
+<meta name="theme-color" content="#ffffff">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="{escape(title)}">
@@ -293,6 +293,32 @@ def build_index():
         <span class="price"><small>dès </small>16,5<small> €</small></span>
       </article>"""
 
+    # --- Vitrine : plateaux de la vitrine réfrigérée, avec étiquette de prix ---
+    trays = [("Hommos", "houmous"), ("Taboulé", "taboule"), ("Moutabal batenjen", "moutabal"),
+             ("Kébbé boulette", "kebbe"), ("Fatayer", "fatayer"), ("Baklawa", "baklawa")]
+    tray_html = "\n".join(
+        f'''<li class="tray"><a href="carte.html#{"desserts" if n == "Baklawa" else ("mezzes-chaudes" if n in ("Kébbé boulette", "Fatayer") else "mezzes-froides")}">
+              {img(f"assets/img/plats/{im}.webp", "", 800, 600, eager="soon")}
+              <span class="tray-label"><span class="tray-name">{escape(n)}</span>{price(find_item(n)["price"])}</span>
+            </a></li>'''
+        for n, im in trays)
+
+    # --- Index de la carte : une ligne par rubrique, avec le prix de départ ---
+    def to_f(p):
+        return float(p.replace(",", "."))
+    rows = []
+    for s in SECTIONS:
+        if s.get("lunch"):
+            rows.append((s["id"], s["title"], len(LUNCH), min(to_f(m["price"]) for m in LUNCH)))
+            continue
+        rows.append((s["id"], s["title"], len(s["items"]), min(to_f(i["price"]) for i in s["items"])))
+    def fmt(v):
+        return (f"{v:.1f}".rstrip("0").rstrip(".")).replace(".", ",")
+    index_html = "\n".join(
+        f'''<li><a href="carte.html#{sid}"><span class="idx-title">{escape(t)}</span>
+              <span class="idx-meta">{n} choix</span><span class="idx-price">dès {fmt(v)} €</span></a></li>'''
+        for sid, t, n, v in rows)
+
     html = head(
         "Le Domaine Libanais, restaurant et traiteur libanais à Santeny",
         "Restaurant et traiteur libanais à Santeny (94) : mezzes, grillades, chawarma et pâtisseries orientales. Sur place, à emporter ou en livraison. Du lundi au samedi.",
@@ -300,150 +326,146 @@ def build_index():
         extra,
     ) + "<body>\n" + header("home") + f"""
 <main id="contenu">
-  <section class="poster" aria-labelledby="poster-titre">
-    <div class="poster-sky">
-      <div class="container poster-sky-inner">
-        <p class="status-pill" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</p>
-        <h1 id="poster-titre">Le Liban à table, à Santeny.</h1>
-        <p class="poster-ar" lang="ar" dir="rtl" title="Bienvenue">أهلا وسهلا</p>
-        <p class="poster-lead">Mezzes à partager, grillades et douceurs à la pistache, sur place, à emporter ou livrés chez vous.</p>
-      </div>
-      <figure class="sun">{img("assets/img/site/hero-mezzes.webp", "Table de mezzes libanais : hommos, moutabal, taboulé, falafel et fatayer", 960, 804, eager=True)}</figure>
-    </div>
-    <div class="poster-sea">
-      <svg class="waves" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 30 Q 60 0 120 30 T 240 30 T 360 30 T 480 30 T 600 30 T 720 30 T 840 30 T 960 30 T 1080 30 T 1200 30 T 1320 30 T 1440 30" fill="none" stroke="currentColor" stroke-width="6"/></svg>
-      <div class="container poster-sea-inner">
-        <p class="rating"><strong>4,8</strong><span class="stars" aria-hidden="true">{STAR * 5}</span><span>sur plus de 200 avis Google</span></p>
-        <div class="hero-peek">
-          <p class="hero-peek-title">À la carte, faites glisser</p>
-          <ul class="peek-list">
-            {peek}
-          </ul>
+  <section class="hero" aria-labelledby="hero-titre">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-place">Restaurant et traiteur libanais à Santeny</p>
+        <h1 id="hero-titre">Mezzes, grillades et pâtisseries libanaises.</h1>
+        <p class="hero-lead">Une carte préparée par un chef qui cuisine depuis plus de trente ans, au Liban puis en France. Sur place, à emporter ou livrée chez vous.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="carte.html">{icon("menu")}Voir la carte</a>
+          <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
         </div>
-      </div>
-    </div>
-    <nav class="tear-strip" aria-label="Actions principales">
-      <a class="tear tear-carte" href="carte.html">{icon("menu")}<span>Voir la carte</span></a>
-      <a class="tear tear-tel" href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a>
-      <a class="tear tear-traiteur" href="#traiteur">{icon("utensils")}<span>Traiteur</span></a>
-    </nav>
-  </section>
-
-  <section class="section" id="maison" aria-labelledby="maison-titre">
-    <div class="container about-grid">
-      <div class="about-media reveal">
-        <div class="main">{img("assets/img/site/salle.webp", "La salle lumineuse du Domaine Libanais, sa vitrine de mezzes et ses photos anciennes du Liban", 1379, 1400)}</div>
-        <div class="inset">{img("assets/img/site/mouhallabieh-maison.webp", "Mouhallabieh maison aux éclats de pistache", 800, 1000)}</div>
-      </div>
-      <div class="about-copy reveal">
-        <p class="kicker">La maison</p>
-        <h2 id="maison-titre">Les traditions du Liban, servies avec le cœur.</h2>
-        <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
-        <p>Au Domaine Libanais, il vous fait découvrir les traditions de la gastronomie libanaise à travers une carte évolutive qui mêle authenticité et originalité. Mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries parfumées à la fleur d'oranger : tout ce qui fait la générosité de la table libanaise.</p>
-        <ul class="pillars">
-          <li><strong>Savoir-faire</strong><span>Plus de 30 ans de cuisine, au Liban puis en France.</span></li>
-          <li><strong>Végétarien</strong><span>Une large part de la carte, signalée d'une feuille.</span></li>
-          <li><strong>Accueil familial</strong><span>Une salle claire et chaleureuse, comme à la maison.</span></li>
+        <ul class="hero-facts">
+          <li><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></li>
+          <li><span class="stars" aria-hidden="true">{STAR * 5}</span> 4,8 sur plus de 200 avis Google</li>
         </ul>
       </div>
+      <div class="vitrine" aria-labelledby="vitrine-titre">
+        <div class="vitrine-glass">
+          <p class="vitrine-title" id="vitrine-titre">En vitrine</p>
+          <ul class="trays">
+            {tray_html}
+          </ul>
+        </div>
+        <div class="vitrine-base" aria-hidden="true"></div>
+      </div>
     </div>
   </section>
 
-  <section class="section signatures" id="signatures" aria-labelledby="signatures-titre">
+  <section class="section menu-index" id="signatures" aria-labelledby="index-titre">
     <div class="container">
       <div class="section-head section-head--split">
         <div>
-          <p class="kicker">Nos incontournables</p>
-          <h2 id="signatures-titre">Les plats à goûter en premier.</h2>
-          <p>Quelques plats de la carte, à partager.</p>
+          <h2 id="index-titre">La carte, rubrique par rubrique</h2>
+          <p>Près de 60 plats, du mezze au dessert, et une large part végétarienne.</p>
         </div>
-        <a class="btn btn-ghost" href="carte.html">Toute la carte</a>
+        <a class="btn btn-ghost" href="{SITE['pdf']}" download>{icon("download")}Carte en PDF</a>
       </div>
-      <div class="dish-grid">
-        {dishes}
-      </div>
+      <ul class="idx-list">
+        {index_html}
+      </ul>
+    </div>
+  </section>
 
-      <div class="menu-cta reveal">
-        <div class="menu-cta-copy">
-          <p class="kicker">La carte</p>
-          <h2>Près de 60 plats, du mezze au dessert.</h2>
-          <p>Mezzes froides et chaudes, sandwichs, assiettes, grillades, desserts, vins libanais Ksara&nbsp;: parcourez toute la carte, illustrée et filtrable par plats végétariens.</p>
-          <div class="menu-cta-actions">
-            <a class="btn btn-light" href="carte.html">{icon("menu")}Voir la carte</a>
-            <a class="btn btn-outline-light" href="{SITE['pdf']}" download>{icon("download")}Carte en PDF</a>
-          </div>
-        </div>
-        <div class="menu-cta-media">{img("assets/img/plats/mezzes-table.webp", "Assortiment de mezzes à partager", 800, 600)}</div>
+  <section class="section batroun" id="maison" aria-labelledby="maison-titre">
+    <div class="container batroun-grid">
+      <figure class="batroun-photo">
+        {img("assets/img/site/batroun-port.webp", "Le vieux port de Batroun, sur la côte nord du Liban, au coucher du soleil", 960, 640)}
+        <figcaption>Le vieux port de Batroun, au nord du Liban</figcaption>
+      </figure>
+      <div class="batroun-copy">
+        <h2 id="maison-titre">Une cuisine du Liban, servie à Santeny depuis 2021</h2>
+        <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
+        <p>Sa carte évolue au fil du temps et mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
+        <blockquote class="menu-quote">
+          <p>Citronnade de Batroun, <em>la citronnade de ma ville</em>.</p>
+          <cite>Sur la carte, rubrique boissons, 5 €</cite>
+        </blockquote>
       </div>
     </div>
   </section>
 
-  <section class="section" id="formules" aria-labelledby="formules-titre">
+  <section class="section salle" aria-labelledby="salle-titre">
+    <div class="container salle-grid">
+      <div class="salle-copy">
+        <h2 id="salle-titre">Une salle claire, une vitrine pleine</h2>
+        <p>Murs vert d'eau, photos anciennes du Liban, carreaux de ciment au sol et la vitrine des mezzes au centre. On y mange sur place, on y passe prendre à emporter, ou on se fait livrer.</p>
+        <ul class="salle-list">
+          <li>{icon("utensils")}<span><strong>Sur place</strong>Salle et terrasse</span></li>
+          <li>{icon("bag")}<span><strong>À emporter</strong>Commande par téléphone</span></li>
+          <li>{icon("truck")}<span><strong>Livraison</strong>Santeny et 5 communes voisines</span></li>
+        </ul>
+      </div>
+      <div class="salle-photos">
+        <figure class="salle-main">{img("assets/img/site/salle.webp", "La salle du Domaine Libanais : vitrine de mezzes, tables blanches et photos anciennes du Liban", 1379, 1400)}</figure>
+        <figure class="salle-side">{img("assets/img/site/mouhallabieh-maison.webp", "Mouhallabieh maison aux éclats de pistache", 800, 1000)}</figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section formules" id="formules" aria-labelledby="formules-titre">
     <div class="container">
       <div class="section-head">
-        <p class="kicker">Formules</p>
-        <h2 id="formules-titre">Formules à partager et menus du midi.</h2>
+        <h2 id="formules-titre">Formules et menus du midi</h2>
+        <p>Menus du midi du lundi au vendredi, hors jours fériés et week-end.</p>
       </div>
-      <div class="formulas-grid">{formulas}
+      <div class="formules-grid">
+        <article class="formule"><h3>Formule pour 2</h3><p>4 mezzes froides et 3 paires de mezzes chaudes</p>{price("35")}</article>
+        <article class="formule"><h3>Formule pour 4</h3><p>6 mezzes froides et 6 paires de mezzes chaudes</p>{price("60")}</article>
+        <article class="formule"><h3>Menu sandwich</h3><p>Un sandwich, une mezze et une boisson ou un baklawa</p><span class="price"><small>dès </small>12<small> €</small></span></article>
+        <article class="formule"><h3>Menu assiette</h3><p>Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</p><span class="price"><small>dès </small>16,5<small> €</small></span></article>
       </div>
-      <p class="note">Menus du midi du lundi au vendredi, hors jours fériés et week-end. Détail des menus sur <a href="carte.html#menu-midi">la carte</a>.</p>
     </div>
   </section>
 
-  <section class="section catering" id="traiteur" aria-labelledby="traiteur-titre">
-    <div class="container catering-grid">
-      <div class="reveal">
-        <p class="kicker">Traiteur</p>
-        <h2 id="traiteur-titre">Vos événements, à la libanaise.</h2>
-        <p>Anniversaire, repas de famille, fête d'entreprise, buffet&nbsp;: nous vous accompagnons pour composer un menu à votre goût, du plateau de mezzes au buffet complet.</p>
-        <ol class="steps">
-          <li><div><strong>Parlez-nous de votre projet</strong><span>Nombre d'invités, date, envies, budget.</span></div></li>
-          <li><div><strong>Nous composons votre menu</strong><span>Mezzes, grillades, desserts, sur mesure.</span></div></li>
-          <li><div><strong>Le jour J, on s'occupe de tout</strong><span>Nous préparons tout, vous profitez de vos invités.</span></div></li>
-        </ol>
-        <div class="hero-actions" style="margin-bottom:0">
+  <section class="section traiteur" id="traiteur" aria-labelledby="traiteur-titre">
+    <div class="container traiteur-grid">
+      <div>
+        <h2 id="traiteur-titre">Traiteur pour vos événements</h2>
+        <p>Anniversaire, repas de famille, fête d'entreprise, buffet : nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
+        <div class="hero-actions">
           <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
           <a class="btn btn-ghost" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
         </div>
       </div>
-      <div class="catering-media reveal" aria-hidden="true">
-        {img("assets/img/plats/fatayer.webp", "", 720, 720)}
-        {img("assets/img/plats/baklawa.webp", "", 800, 600)}
-      </div>
+      <ol class="traiteur-steps">
+        <li><strong>Vous nous appelez</strong><span>Nombre d'invités, date, envies, budget.</span></li>
+        <li><strong>Nous composons le menu</strong><span>Mezzes, grillades et desserts, sur mesure.</span></li>
+        <li><strong>Le jour J, tout est prêt</strong><span>Vous profitez de vos invités.</span></li>
+      </ol>
     </div>
   </section>
 
   <section class="section" id="infos" aria-labelledby="infos-titre">
     <div class="container">
-      <div class="section-head">
-        <p class="kicker">Infos pratiques</p>
-        <h2 id="infos-titre">Venez nous voir, ou on vient à vous.</h2>
-      </div>
+      <h2 id="infos-titre">Horaires et accès</h2>
       <div class="info-grid">
-        <div class="info-card reveal">
+        <div class="info-card">
           <h3>{icon("clock")}Horaires</h3>
           <table class="hours" data-hours>
             <caption class="visually-hidden">Horaires d'ouverture</caption>
             <tbody>
-              <tr data-day="1"><th scope="row">Lundi</th><td>11h–14h · 18h–22h</td></tr>
-              <tr data-day="2"><th scope="row">Mardi</th><td>11h–14h · 18h–22h</td></tr>
-              <tr data-day="3"><th scope="row">Mercredi</th><td>11h–14h · 18h–22h</td></tr>
-              <tr data-day="4"><th scope="row">Jeudi</th><td>11h–14h · 18h–22h</td></tr>
-              <tr data-day="5"><th scope="row">Vendredi</th><td>11h–14h · 18h–22h</td></tr>
-              <tr data-day="6"><th scope="row">Samedi</th><td>11h–14h · 18h–22h</td></tr>
+              <tr data-day="1"><th scope="row">Lundi</th><td>11h à 14h, 18h à 22h</td></tr>
+              <tr data-day="2"><th scope="row">Mardi</th><td>11h à 14h, 18h à 22h</td></tr>
+              <tr data-day="3"><th scope="row">Mercredi</th><td>11h à 14h, 18h à 22h</td></tr>
+              <tr data-day="4"><th scope="row">Jeudi</th><td>11h à 14h, 18h à 22h</td></tr>
+              <tr data-day="5"><th scope="row">Vendredi</th><td>11h à 14h, 18h à 22h</td></tr>
+              <tr data-day="6"><th scope="row">Samedi</th><td>11h à 14h, 18h à 22h</td></tr>
               <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
             </tbody>
           </table>
         </div>
-        <div class="info-card reveal">
+        <div class="info-card">
           <h3>{icon("truck")}Livraison</h3>
-          <p>Commandez par téléphone, nous livrons à&nbsp;:</p>
+          <p>Commandez par téléphone, nous livrons à :</p>
           <ul class="chip-list">
             <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
           </ul>
           <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
+          <p class="small">Titres-restaurant acceptés. Parking du centre commercial.</p>
         </div>
-        <div class="info-card reveal">
+        <div class="info-card">
           <h3>{icon("pin")}Nous trouver</h3>
           <ul class="contact-list">
             <li><a href="{SITE['maps']}" target="_blank" rel="noopener">{icon("pin")}<span>{SITE['street']}, {SITE['complement']}<br>{SITE['city']}</span></a></li>
@@ -453,21 +475,12 @@ def build_index():
           <div class="map-frame" data-map
             data-src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739">
             <div class="map-consent">
-              {icon("pin")}
               <p><strong>Plan interactif</strong><br>Le plan est fourni par OpenStreetMap, un service externe qui recevra votre adresse IP. Il ne s'affiche qu'avec votre accord.</p>
               <button class="btn btn-primary" type="button" data-map-accept>Accepter et afficher le plan</button>
               <a class="map-link" href="{SITE['maps']}" target="_blank" rel="noopener">Ou ouvrir l'itinéraire dans Google Maps</a>
             </div>
           </div>
         </div>
-      </div>
-      <div class="services reveal">
-        <div>{icon("utensils")}Sur place</div>
-        <div>{icon("bag")}À emporter</div>
-        <div>{icon("truck")}Livraison</div>
-        <div>{icon("sun")}Terrasse</div>
-        <div>{icon("car")}Parking du centre commercial</div>
-        <div>{icon("ticket")}Titres-restaurant acceptés</div>
       </div>
     </div>
   </section>
@@ -600,7 +613,7 @@ def build_credits():
     credits = json.load(open(os.path.join(ROOT, "assets", "credits.json"), encoding="utf-8"))
     lis = []
     for c in credits:
-        lis.append(f"""<li>{img(f"assets/img/plats/{c['name']}.webp", "", 72, 72)}
+        lis.append(f"""<li>{img(f"assets/img/{c.get('folder', 'plats')}/{c['name']}.webp", "", 72, 72)}
           <div><strong>{escape(c['title'])}</strong><br>{escape(c['artist'])} · {escape(c['license'])}<br>
           <a href="{escape(c['page'])}" target="_blank" rel="noopener">Source Wikimedia Commons</a></div></li>""")
     html = head("Crédits photos du Domaine Libanais", "Crédits et licences des photographies utilisées sur le site.", "https://le-domaine-libanais.onrender.com/credits.html") + "<body>\n" + header("credits") + f"""
@@ -609,7 +622,7 @@ def build_credits():
     <div class="section-head">
       <p class="kicker">Crédits</p>
       <h1 style="font-size:clamp(2.4rem,5vw,3.6rem)">Crédits photos</h1>
-      <p>Les photos de la salle et du mouhallabieh appartiennent au Domaine Libanais. Les photos d'illustration des plats proviennent de Wikimedia Commons et sont utilisées conformément à leurs licences (CC0, domaine public, CC BY, CC BY-SA), recadrées et compressées pour le web. Icônes : Lucide (licence ISC).</p>
+      <p>Les photos de la salle et du mouhallabieh appartiennent au Domaine Libanais. Les photos d'illustration des plats et du port de Batroun proviennent de Wikimedia Commons et sont utilisées conformément à leurs licences (CC0, domaine public, CC BY, CC BY-SA), recadrées et compressées pour le web. Icônes : Lucide (licence ISC).</p>
     </div>
     <ul class="credits-list">
       {"".join(lis)}
