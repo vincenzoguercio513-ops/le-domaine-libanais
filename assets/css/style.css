@@ -860,3 +860,11 @@ h3, .info-panel h3 { font-size: 1.5rem; }
 
 /* Jaune repris de l'huile d'olive sur la photo de l'accueil */
 :root { --citron: #e2d229; }
+
+/* Téléphone : barre « Appeler / La carte » transparente, seuls les deux boutons flottent */
+@media (max-width: 900px) {
+  .mobile-bar { background: transparent; border-top: 0; box-shadow: none; pointer-events: none; }
+  .mobile-bar .btn { pointer-events: auto; box-shadow: 0 6px 18px rgba(16,48,43,.22); }
+  .mobile-bar .btn-ghost { background: var(--papier); border-color: var(--grenade); }
+  .mobile-bar .btn-ghost:hover { background: var(--sable); }
+}
