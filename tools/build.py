@@ -142,43 +142,19 @@ def header(page):
 def footer():
     return f"""<footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
-          {leaf_mark("f", color="#b9c5b2")}
-          <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
-        </a>
-        <p class="footer-tagline">Un voyage culinaire aux couleurs de la Méditerranée, au cœur de Santeny.</p>
-        <div class="socials">
-          <a href="{SITE['instagram']}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{icon("instagram")}</a>
-          <a href="{SITE['facebook']}" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">{icon("facebook")}</a>
-        </div>
-      </div>
-      <div>
-        <h4>Nous trouver</h4>
-        <ul>
-          <li>{SITE['street']}</li>
-          <li>{SITE['complement']}</li>
-          <li>{SITE['city']}</li>
-          <li><a href="{SITE['maps']}" target="_blank" rel="noopener">Itinéraire</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Horaires</h4>
-        <ul>
-          <li>Du lundi au samedi</li>
-          <li>11h à 14h et 18h à 22h</li>
-          <li>Dimanche : fermé</li>
-        </ul>
-      </div>
-      <div>
-        <h4>Contact</h4>
-        <ul>
-          <li><a href="{SITE['phone_href']}">{SITE['phone']}</a></li>
-          <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>
-          <li><a href="carte.html">La carte</a></li>
-          <li><a href="{SITE['pdf']}" download>Carte en PDF</a></li>
-        </ul>
+    <div class="footer-main">
+      <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
+        {leaf_mark("f", color="#b9c5b2")}
+        <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
+      </a>
+      <p class="footer-address">
+        <a href="{SITE['maps']}" target="_blank" rel="noopener">{SITE['street']}, {SITE['complement']}, {SITE['city']}</a><br>
+        <a href="{SITE['phone_href']}">{SITE['phone']}</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a><br>
+        Du lundi au samedi, 11h à 14h et 18h à 22h. Fermé le dimanche.
+      </p>
+      <div class="socials">
+        <a href="{SITE['instagram']}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{icon("instagram")}</a>
+        <a href="{SITE['facebook']}" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">{icon("facebook")}</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -389,7 +365,7 @@ def build_index():
   <section class="section salle" aria-labelledby="salle-titre">
     <div class="container salle-grid">
       <div class="salle-copy">
-        <h2 id="salle-titre">Une salle claire, une vitrine pleine</h2>
+        <h2 id="salle-titre">La salle de Santeny</h2>
         <p>Murs vert d'eau, photos anciennes du Liban, carreaux de ciment au sol et la vitrine des mezzes au centre. On y mange sur place, on y passe prendre à emporter, ou on se fait livrer.</p>
         <ul class="salle-list">
           <li>{icon("utensils")}<span><strong>Sur place</strong>Salle et terrasse</span></li>
@@ -410,12 +386,12 @@ def build_index():
         <h2 id="formules-titre">Formules et menus du midi</h2>
         <p>Menus du midi du lundi au vendredi, hors jours fériés et week-end.</p>
       </div>
-      <div class="formules-grid">
-        <article class="formule"><h3>Formule pour 2</h3><p>4 mezzes froides et 3 paires de mezzes chaudes</p>{price("35")}</article>
-        <article class="formule"><h3>Formule pour 4</h3><p>6 mezzes froides et 6 paires de mezzes chaudes</p>{price("60")}</article>
-        <article class="formule"><h3>Menu sandwich</h3><p>Un sandwich, une mezze et une boisson ou un baklawa</p><span class="price"><small>dès </small>12<small> €</small></span></article>
-        <article class="formule"><h3>Menu assiette</h3><p>Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</p><span class="price"><small>dès </small>16,5<small> €</small></span></article>
-      </div>
+      <ul class="board">
+        <li><span class="board-name">Formule pour 2</span><span class="board-desc">4 mezzes froides et 3 paires de mezzes chaudes</span>{price("35")}</li>
+        <li><span class="board-name">Formule pour 4</span><span class="board-desc">6 mezzes froides et 6 paires de mezzes chaudes</span>{price("60")}</li>
+        <li><span class="board-name">Menu sandwich, le midi</span><span class="board-desc">Un sandwich, une mezze et une boisson ou un baklawa</span><span class="price"><small>dès </small>12<small> €</small></span></li>
+        <li><span class="board-name">Menu assiette, le midi</span><span class="board-desc">Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</span><span class="price"><small>dès </small>16,5<small> €</small></span></li>
+      </ul>
     </div>
   </section>
 
@@ -423,17 +399,13 @@ def build_index():
     <div class="container traiteur-grid">
       <div>
         <h2 id="traiteur-titre">Traiteur pour vos événements</h2>
-        <p>Anniversaire, repas de famille, fête d'entreprise, buffet : nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
+        <p>Anniversaire, repas de famille, fête d'entreprise, buffet : appelez-nous avec le nombre d'invités et la date, nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
           <a class="btn btn-ghost" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
         </div>
       </div>
-      <ol class="traiteur-steps">
-        <li><strong>Vous nous appelez</strong><span>Nombre d'invités, date, envies, budget.</span></li>
-        <li><strong>Nous composons le menu</strong><span>Mezzes, grillades et desserts, sur mesure.</span></li>
-        <li><strong>Le jour J, tout est prêt</strong><span>Vous profitez de vos invités.</span></li>
-      </ol>
+      <figure class="traiteur-photo">{img("assets/img/plats/mezzes-table.webp", "Plusieurs mezzes servis ensemble sur une table", 800, 600)}</figure>
     </div>
   </section>
 
@@ -442,7 +414,7 @@ def build_index():
       <h2 id="infos-titre">Horaires et accès</h2>
       <div class="info-grid">
         <div class="info-card">
-          <h3>{icon("clock")}Horaires</h3>
+          <h3>Horaires</h3>
           <table class="hours" data-hours>
             <caption class="visually-hidden">Horaires d'ouverture</caption>
             <tbody>
@@ -457,7 +429,7 @@ def build_index():
           </table>
         </div>
         <div class="info-card">
-          <h3>{icon("truck")}Livraison</h3>
+          <h3>Livraison</h3>
           <p>Commandez par téléphone, nous livrons à :</p>
           <ul class="chip-list">
             <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
@@ -466,7 +438,7 @@ def build_index():
           <p class="small">Titres-restaurant acceptés. Parking du centre commercial.</p>
         </div>
         <div class="info-card">
-          <h3>{icon("pin")}Nous trouver</h3>
+          <h3>Nous trouver</h3>
           <ul class="contact-list">
             <li><a href="{SITE['maps']}" target="_blank" rel="noopener">{icon("pin")}<span>{SITE['street']}, {SITE['complement']}<br>{SITE['city']}</span></a></li>
             <li><a href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a></li>
