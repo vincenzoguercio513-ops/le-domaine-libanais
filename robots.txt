@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://le-domaine-libanais.onrender.com/sitemap.xml

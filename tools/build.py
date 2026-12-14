@@ -6,11 +6,13 @@ Les fichiers générés sont commités : aucun build n'est nécessaire sur Rende
 """
 import json
 import os
+import re
 from html import escape
 
 from menu_data import SECTIONS, LUNCH
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BASE = "https://le-domaine-libanais.onrender.com"
 
 SITE = {
     "name": "Le Domaine Libanais",
@@ -102,11 +104,16 @@ def head(title, desc, canonical, extra=""):
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="{escape(title)}">
 <meta property="og:description" content="{escape(desc)}">
-<meta property="og:image" content="assets/img/site/hero-mezzes.webp">
+<meta property="og:url" content="{canonical}">
+<meta property="og:site_name" content="Le Domaine Libanais">
+<meta property="og:image" content="{BASE}/assets/img/site/hero-mezzes.webp">
+<meta property="og:image:alt" content="Table de mezzes libanais">
 <meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=16">
+<link rel="stylesheet" href="assets/css/style.css?v=17">
 {THEME_JS}
 {extra}
 </head>
@@ -159,7 +166,7 @@ def footer():
     </div>
     <div class="footer-bottom">
       <span>© <span data-year>2026</span> Le Domaine Libanais · Santeny</span>
-      <span><a href="credits.html#confidentialite">Cookies et confidentialité</a> · <a href="credits.html">Crédits photos</a></span>
+      <span><a href="mentions-legales.html">Mentions légales</a> · <a href="credits.html#confidentialite">Cookies et confidentialité</a> · <a href="credits.html">Crédits photos</a></span>
     </div>
   </div>
 </footer>
@@ -194,8 +201,11 @@ def build_index():
     jsonld = {
         "@context": "https://schema.org",
         "@type": "Restaurant",
+        "@id": BASE + "/#restaurant",
         "name": SITE["name"],
-        "image": "assets/img/site/hero-mezzes.webp",
+        "url": BASE + "/",
+        "image": [BASE + "/assets/img/site/hero-mezzes.webp", BASE + "/assets/img/site/salle.webp"],
+        "logo": BASE + "/assets/img/site/logo-full.webp",
         "servesCuisine": ["Libanaise", "Méditerranéenne"],
         "priceRange": "€€",
         "telephone": "+33182380106",
@@ -207,7 +217,10 @@ def build_index():
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "11:00", "closes": "14:00"},
             {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "18:00", "closes": "22:00"},
         ],
-        "hasMenu": "carte.html",
+        "hasMenu": BASE + "/carte.html",
+        "areaServed": [{"@type": "City", "name": c} for c in
+                       ["Santeny", "Marolles-en-Brie", "Servon", "Lésigny", "Mandres-les-Roses", "Villecresnes"]],
+        "foundingDate": "2021",
         "sameAs": [SITE["facebook"], SITE["instagram"]],
     }
     extra = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>'
@@ -274,7 +287,7 @@ def build_index():
              ("Kébbé boulette", "kebbe"), ("Fatayer", "fatayer"), ("Baklawa", "baklawa")]
     tray_html = "\n".join(
         f'''<li class="tray"><a href="carte.html#{"desserts" if n == "Baklawa" else ("mezzes-chaudes" if n in ("Kébbé boulette", "Fatayer") else "mezzes-froides")}">
-              {img(f"assets/img/plats/{im}.webp", "", 800, 600, eager="soon")}
+              {img(f"assets/img/plats/{im}.webp", n, 800, 600, eager="soon")}
               <span class="tray-label"><span class="tray-name">{escape(n)}</span>{price(find_item(n)["price"])}</span>
             </a></li>'''
         for n, im in trays)
@@ -293,8 +306,12 @@ def build_index():
     tile_img = {"mezzes-froides": "houmous", "mezzes-chaudes": "kebbe", "sandwichs": "chawarma", "plats": "brochettes",
                 "viandes": "kafta", "formules": "mezzes-table", "menu-midi": "taouk", "desserts": "baklawa"}
 
+    TILE_ALT = {"mezzes-froides": "Hommos à l'huile d'olive", "mezzes-chaudes": "Boulettes de kébbé",
+                "sandwichs": "Chawarma", "plats": "Brochettes grillées", "viandes": "Brochettes de kafta",
+                "formules": "Mezzes à partager sur une table", "menu-midi": "Brochettes de taouk", "desserts": "Baklawa"}
+
     def tile(sid, t, n, v):
-        pic = (f'<span class="idx-pic">{img(f"assets/img/plats/{tile_img[sid]}.webp", "", 800, 600)}</span>'
+        pic = (f'<span class="idx-pic">{img(f"assets/img/plats/{tile_img[sid]}.webp", TILE_ALT[sid], 800, 600)}</span>'
                if sid in tile_img else "")
         cls = "idx-tile" + ("" if sid in tile_img else " idx-tile--small")
         return (f'<li class="{cls}"><a href="carte.html#{sid}">{pic}<span class="idx-body">'
@@ -304,9 +321,9 @@ def build_index():
     index_html = "\n        ".join(tile(*r) for r in rows)
 
     html = head(
-        "Le Domaine Libanais, restaurant et traiteur libanais à Santeny",
+        "Le Domaine Libanais · Restaurant et traiteur à Santeny",
         "Restaurant et traiteur libanais à Santeny (94) : mezzes, grillades, chawarma et pâtisseries orientales. Sur place, à emporter ou en livraison. Du lundi au samedi.",
-        "https://le-domaine-libanais.onrender.com/",
+        BASE + "/",
         extra,
     ) + "<body>\n" + header("home") + f"""
 <main id="contenu">
@@ -431,7 +448,7 @@ def build_index():
           <span class="card-tag">Le midi</span>
           <span class="card-title">Menu assiette</span>
           <span class="card-text">Une assiette kafta, taouk ou mixte, une mezze chaude et une boisson</span>
-          <span class="card-price"><small>dès </small>16,5 €</span>
+          <span class="card-price">18 €</span>
         </a></li>
       </ul>
     </div>
@@ -449,6 +466,23 @@ def build_index():
           <a class="btn btn-dark" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
           <a class="btn btn-outline-dark" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--light faq" id="questions" aria-labelledby="faq-titre">
+    <div class="container">
+      <div class="band-head">
+        <h2 id="faq-titre">Questions fréquentes</h2>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item"><h3>Êtes-vous ouverts le dimanche ?</h3><p>Non, le restaurant est fermé le dimanche. Il est ouvert du lundi au samedi, de 11h à 14h et de 18h à 22h.</p></div>
+        <div class="faq-item"><h3>Livrez-vous à domicile ?</h3><p>Oui, sur commande par téléphone au {SITE['phone']}, à Santeny, Marolles-en-Brie, Servon, Lésigny, Mandres-les-Roses et Villecresnes.</p></div>
+        <div class="faq-item"><h3>Peut-on commander à emporter ?</h3><p>Oui. Appelez le {SITE['phone']} et passez récupérer votre commande au 13 rue du Rocher, dans le centre commercial du Domaine, où vous pouvez vous garer.</p></div>
+        <div class="faq-item"><h3>Y a-t-il des plats végétariens ?</h3><p>Oui. Toutes les mezzes froides sont végétariennes, comme le falafel, les fatayer, le samboussek fromage et les rikakat, et un menu végétarien est proposé le midi à 16,5 €. La carte en ligne a un filtre « Végétarien ».</p></div>
+        <div class="faq-item"><h3>Combien coûte un repas ?</h3><p>Les mezzes vont de 2,5 à 6,5 €, les sandwichs commencent à 7 €, les assiettes à 9 €, les menus du midi à 12 € et la formule de mezzes pour deux coûte 35 €.</p></div>
+        <div class="faq-item"><h3>Faites-vous traiteur pour les événements ?</h3><p>Oui : anniversaires, repas de famille, fêtes d'entreprise et buffets. Appelez-nous avec le nombre d'invités et la date pour composer le menu.</p></div>
+        <div class="faq-item"><h3>Acceptez-vous les titres-restaurant ?</h3><p>Oui, les titres-restaurant sont acceptés.</p></div>
       </div>
     </div>
   </section>
@@ -519,7 +553,7 @@ def menu_item(it, badge=True):
     text = (f'<div class="row"><h3>{escape(it["name"])}{qty}{vb}</h3><span class="dots" aria-hidden="true"></span>'
             f'{price(it["price"])}</div>{desc}')
     if it.get("img"):
-        thumb = img(f"assets/img/plats/{it['img']}.webp", "", 800, 600, cls="thumb")
+        thumb = img(f"assets/img/plats/{it['img']}.webp", it["name"].rstrip("*"), 800, 600, cls="thumb")
         return f'<li class="menu-item has-thumb"{veg}>{thumb}<div>{text}</div></li>'
     return f'<li class="menu-item"{veg}>{text}</li>'
 
@@ -538,6 +572,25 @@ def featured_card(name, image):
             <p>{escape(it["desc"])}</p>
           </div>
         </article>"""
+
+
+def menu_jsonld():
+    def offer(p):
+        return {"@type": "Offer", "price": p.replace(",", "."), "priceCurrency": "EUR"}
+    sections = []
+    for s in SECTIONS:
+        if s.get("lunch"):
+            items = [{"@type": "MenuItem", "name": m["title"], "description": ", ".join(m["items"]), "offers": offer(m["price"]),
+                      **({"suitableForDiet": "https://schema.org/VegetarianDiet"} if m.get("veg") else {})} for m in LUNCH]
+        else:
+            items = [{"@type": "MenuItem", "name": i["name"].rstrip("*"), **({"description": i["desc"]} if i["desc"] else {}),
+                      "offers": offer(i["price"]),
+                      **({"suitableForDiet": "https://schema.org/VegetarianDiet"} if i.get("veg") else {})} for i in s["items"]]
+        sections.append({"@type": "MenuSection", "name": s["title"], "hasMenuItem": items})
+    data = {"@context": "https://schema.org", "@type": "Menu", "@id": BASE + "/carte.html#menu", "name": "Carte du Domaine Libanais",
+            "url": BASE + "/carte.html", "inLanguage": "fr", "hasMenuSection": sections,
+            "isPartOf": {"@type": "Restaurant", "@id": BASE + "/#restaurant", "name": SITE["name"]}}
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def build_carte():
@@ -591,14 +644,15 @@ def build_carte():
     html = head(
         "La carte du Domaine Libanais à Santeny",
         "La carte du Domaine Libanais à Santeny : mezzes froides et chaudes, sandwichs, assiettes, grillades, menus midi, desserts orientaux et vins libanais.",
-        "https://le-domaine-libanais.onrender.com/carte.html",
+        BASE + "/carte.html",
+        menu_jsonld(),
     ) + '<body class="page-carte">\n' + header("carte") + f"""
 <main id="contenu">
   <section class="menu-hero">
     <div class="container menu-hero-grid">
       <div>
-        <p class="kicker">La carte</p>
-        <h1>Mezzes, grillades et douceurs.</h1>
+        <p class="kicker">Restaurant libanais à Santeny</p>
+        <h1>La carte : mezzes, grillades et douceurs</h1>
         <p>Une carte évolutive qui mêle authenticité et originalité. Sur place, à emporter ou en livraison. Prix nets en euros.</p>
       </div>
       <div class="menu-hero-actions">
@@ -635,7 +689,7 @@ def build_credits():
         lis.append(f"""<li>{img(f"assets/img/{c.get('folder', 'plats')}/{c['name']}.webp", "", 72, 72)}
           <div><strong>{escape(c['title'])}</strong><br>{escape(c['artist'])} · {escape(c['license'])}<br>
           <a href="{escape(c['page'])}" target="_blank" rel="noopener">Source Wikimedia Commons</a></div></li>""")
-    html = head("Crédits photos du Domaine Libanais", "Crédits et licences des photographies utilisées sur le site.", "https://le-domaine-libanais.onrender.com/credits.html") + "<body>\n" + header("credits") + f"""
+    html = head("Crédits photos du Domaine Libanais", "Crédits et licences des photographies utilisées sur le site.", BASE + "/credits.html") + "<body>\n" + header("credits") + f"""
 <main id="contenu" class="section">
   <div class="container">
     <div class="section-head">
@@ -656,8 +710,55 @@ def build_credits():
     return html
 
 
+def build_mentions():
+    html = head("Mentions légales du Domaine Libanais", "Mentions légales du site du Domaine Libanais, restaurant et traiteur libanais à Santeny : éditeur, hébergeur, propriété intellectuelle.",
+                BASE + "/mentions-legales.html") + "<body>\n" + header("mentions") + f"""
+<main id="contenu" class="section legal">
+  <div class="container">
+    <div class="section-head">
+      <h1 style="font-size:clamp(2.4rem,5vw,3.6rem)">Mentions légales</h1>
+    </div>
+    <h2>Éditeur du site</h2>
+    <p>Le Domaine Libanais, société par actions simplifiée (SAS)<br>
+    Siège : 13 rue du Rocher, Centre commercial du Domaine, 94440 Santeny<br>
+    SIREN 894 774 041, RCS Créteil<br>
+    Téléphone : <a href="{SITE['phone_href']}">{SITE['phone']}</a> · E-mail : <a href="mailto:{SITE['email']}">{SITE['email']}</a><br>
+    Directeur de la publication : le président de la société.</p>
+    <h2>Hébergeur</h2>
+    <p>Render Services, Inc.<br>525 Brannan Street, Suite 300, San Francisco, CA 94107, États-Unis<br>render.com</p>
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, le logo et les photos de la salle appartiennent au Domaine Libanais. Les photos d'illustration des plats proviennent de Wikimedia Commons, sous les licences indiquées sur la page <a href="credits.html">Crédits photos</a>.</p>
+    <h2>Données personnelles et cookies</h2>
+    <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée. Le détail figure dans la rubrique <a href="credits.html#confidentialite">Cookies et confidentialité</a>.</p>
+  </div>
+</main>
+""" + footer()
+    return html
+
+
+def build_404():
+    html = head("Page introuvable · Le Domaine Libanais", "Cette page n'existe pas ou a été déplacée.", BASE + "/").replace(
+        '<meta name="theme-color"', '<meta name="robots" content="noindex">\n<meta name="theme-color"') + "<body>\n" + header("404") + f"""
+<main id="contenu" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h1 style="font-size:clamp(2.4rem,5vw,3.6rem)">Cette page n'existe pas</h1>
+      <p>Elle a peut-être été déplacée. Vous pouvez revenir à l'accueil ou consulter la carte.</p>
+    </div>
+    <div class="hero-actions" style="display:flex;gap:12px;flex-wrap:wrap">
+      <a class="btn btn-primary" href="/carte.html">{icon("menu")}Voir la carte</a>
+      <a class="btn btn-ghost" href="/">Retour à l'accueil</a>
+    </div>
+  </div>
+</main>
+""" + footer()
+    # liens absolus : la page 404 peut être servie depuis n'importe quel chemin
+    return re.sub(r'(href|src)="(?!https?:|tel:|mailto:|/|#)', r'\1="/', html)
+
+
 if __name__ == "__main__":
-    for name, fn in [("index.html", build_index), ("carte.html", build_carte), ("credits.html", build_credits)]:
+    for name, fn in [("index.html", build_index), ("carte.html", build_carte), ("credits.html", build_credits),
+                     ("mentions-legales.html", build_mentions), ("404.html", build_404)]:
         with open(os.path.join(ROOT, name), "w", encoding="utf-8", newline="\n") as f:
             f.write(fn())
         print("écrit", name)

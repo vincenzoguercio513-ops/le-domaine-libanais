@@ -868,3 +868,16 @@ h3, .info-panel h3 { font-size: 1.5rem; }
   .mobile-bar .btn-ghost { background: var(--papier); border-color: var(--grenade); }
   .mobile-bar .btn-ghost:hover { background: var(--sable); }
 }
+
+/* Questions fréquentes */
+.faq { padding-bottom: 0; }
+.faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px 22px; }
+.faq-item { background: var(--sable); border-radius: 20px; padding: 26px 28px; }
+.faq-item h3 { font-size: 1.35rem; margin-bottom: 10px; }
+.faq-item p { margin: 0; color: #3f4f4a; }
+@media (max-width: 900px) { .faq-grid { grid-template-columns: 1fr; } .faq-item { padding: 22px; } }
+
+/* Mentions légales */
+.legal h2 { font-size: 1.7rem; margin: 40px 0 12px; }
+.legal p { max-width: 70ch; color: #3f4f4a; }
+.legal a { color: var(--grenade-fonce); }
