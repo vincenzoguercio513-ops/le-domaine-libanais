@@ -113,7 +113,7 @@ def head(title, desc, canonical, extra=""):
 <link rel="preload" href="assets/fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=20">
+<link rel="stylesheet" href="assets/css/style.css?v=21">
 {THEME_JS}
 {extra}
 </head>

@@ -129,9 +129,8 @@ strong { font-weight: 600; }
 .hero h1 { color: var(--papier); max-width: 9em; margin-bottom: 20px; }
 .hero-lead { font-size: 1.22rem; max-width: 36ch; color: #e8efe9; margin-bottom: 30px; }
 
-/* Bande d'infos sous le héros, sur un liseré de carreaux de ciment */
-.facts { background: var(--sarcelle-fonce); color: #e3ede9; position: relative; padding-top: 16px; }
-.facts::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; background: url("../img/tile.svg") repeat-x left center / 16px 16px; opacity: .55; }
+/* Bande d'infos sous le héros */
+.facts { background: var(--sarcelle-fonce); color: #e3ede9; }
 .facts-list { list-style: none; margin-block: 0; padding: 20px 0; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 14px 28px; font-size: .98rem; }
 .facts-list li { display: flex; align-items: center; gap: 10px; }
 .facts-list svg:not(.stars svg) { width: 19px; height: 19px; color: var(--citron); flex: none; }
