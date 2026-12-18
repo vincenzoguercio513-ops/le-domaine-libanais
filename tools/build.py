@@ -99,7 +99,7 @@ def head(title, desc, canonical, extra=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
-<meta name="theme-color" content="#f7f1e6">
+<meta name="theme-color" content="#10302b">
 <link rel="canonical" href="{canonical}">
 <meta property="og:type" content="restaurant">
 <meta property="og:title" content="{escape(title)}">
@@ -113,7 +113,7 @@ def head(title, desc, canonical, extra=""):
 <link rel="preload" href="assets/fonts/rakkas.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/fonts.css?v=3">
-<link rel="stylesheet" href="assets/css/style.css?v=21">
+<link rel="stylesheet" href="assets/css/style.css?v=23">
 {THEME_JS}
 {extra}
 </head>
@@ -138,7 +138,7 @@ def header(page):
     <nav class="main-nav" id="menu-principal" aria-label="Navigation principale">
       <ul>
         {''.join(links)}
-        <li><a class="btn btn-primary" href="carte.html"{current}>{icon("menu")}Voir la carte</a></li>
+        <li><a class="btn btn-citron" href="carte.html"{current}>{icon("menu")}Voir la carte</a></li>
       </ul>
     </nav>
   </div>
@@ -149,19 +149,31 @@ def header(page):
 def footer():
     return f"""<footer class="site-footer">
   <div class="container">
-    <div class="footer-main">
-      <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
-        {leaf_mark("f", color="#b9c5b2")}
-        <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; Traiteur</span></span>
-      </a>
-      <p class="footer-address">
-        <a href="{SITE['maps']}" target="_blank" rel="noopener">{SITE['street']}, {SITE['complement']}, {SITE['city']}</a><br>
-        <a href="{SITE['phone_href']}">{SITE['phone']}</a> · <a href="mailto:{SITE['email']}">{SITE['email']}</a><br>
-        Du lundi au samedi, 11h à 14h et 18h à 22h. Fermé le dimanche.
-      </p>
-      <div class="socials">
-        <a href="{SITE['instagram']}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{icon("instagram")}</a>
-        <a href="{SITE['facebook']}" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">{icon("facebook")}</a>
+    <div class="footer-cols">
+      <div>
+        <a class="brand" href="index.html" aria-label="Le Domaine Libanais, accueil">
+          {leaf_mark("f", color="#b9c5b2")}
+          <span class="brand-text"><span class="brand-name">Le Domaine Libanais</span><span class="brand-sub">Restaurant &amp; traiteur</span></span>
+        </a>
+        <p class="footer-tagline">Cuisine libanaise à Santeny : mezzes, grillades et pâtisseries, sur place, à emporter ou livrées.</p>
+        <div class="socials">
+          <a href="{SITE['instagram']}" target="_blank" rel="noopener" aria-label="Instagram (nouvel onglet)">{icon("instagram")}</a>
+          <a href="{SITE['facebook']}" target="_blank" rel="noopener" aria-label="Facebook (nouvel onglet)">{icon("facebook")}</a>
+        </div>
+      </div>
+      <div>
+        <h2 class="footer-h">Nous trouver</h2>
+        <p>{SITE['street']}<br>{SITE['complement']}<br>{SITE['city']}</p>
+        <p><a href="{SITE['maps']}" target="_blank" rel="noopener">Itinéraire Google Maps</a></p>
+      </div>
+      <div>
+        <h2 class="footer-h">Horaires</h2>
+        <p>Du lundi au samedi<br>11h à 14h et 18h à 22h<br>Fermé le dimanche</p>
+      </div>
+      <div>
+        <h2 class="footer-h">Contact</h2>
+        <p><a href="{SITE['phone_href']}">{SITE['phone']}</a><br><a href="mailto:{SITE['email']}">{SITE['email']}</a></p>
+        <p><a href="carte.html">La carte</a></p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -320,220 +332,203 @@ def build_index():
     rows.sort(key=lambda r: 0 if r[0] in tile_img else 1)
     index_html = "\n        ".join(tile(*r) for r in rows)
 
-    # --- Grille de la carte : tailles variées, la rubrique phare en grand ---
-    rows_by_id = {r[0]: r for r in rows}
-    bento_order = [("mezzes-froides", "big"), ("mezzes-chaudes", ""), ("sandwichs", ""), ("plats", "wide"),
-                   ("viandes", ""), ("desserts", ""), ("menu-midi", ""), ("formules", "")]
-
-    def bento(sid, size):
-        _, t, n, v = rows_by_id[sid]
-        cls = "bento-tile" + (f" bento-tile--{size}" if size else "")
-        return (f'<li class="{cls}"><a href="carte.html#{sid}">'
-                f'{img(f"assets/img/plats/{tile_img[sid]}.webp", TILE_ALT[sid], 800, 600)}'
-                f'<span class="bento-body"><span class="bento-title">{escape(t)}</span>'
-                f'<span class="bento-meta">{n} choix</span><span class="bento-price">dès {fmt(v)} €</span></span></a></li>')
-    bento_html = "\n        ".join(bento(sid, size) for sid, size in bento_order)
-    more_html = "\n        ".join(
-        f'<li><a href="carte.html#{sid}"><span class="more-title">{escape(t)}</span><span class="more-meta">{n} choix</span>'
-        f'<span class="bento-price">dès {fmt(v)} €</span></a></li>'
-        for sid, t, n, v in rows if sid not in tile_img)
-
-    # --- Ardoise : formules à partager et menus du midi (données de la carte) ---
-    def slate_row(name, desc, p, prefix=""):
-        return (f'<li><div class="slate-line"><span class="slate-name">{escape(name)}</span><span class="slate-dots" aria-hidden="true"></span>'
-                f'<span class="slate-price">{prefix}{p} €</span></div><p>{escape(desc)}</p></li>')
-    share = "".join(slate_row(i["name"].rstrip("*"), i["desc"], i["price"])
-                    for s in SECTIONS if s["id"] == "formules" for i in s["items"])
-    midi = "".join(slate_row(m["title"], ", ".join(m["items"]), m["price"]) for m in LUNCH)
+    def plat(name, image, alt, title=None):
+        it = find_item(name)
+        return (f'<li class="plat"><a href="carte.html">'
+                f'<span class="plat-media">{img(f"assets/img/plats/{image}.webp", alt, 800, 600)}</span>'
+                f'<span class="plat-body"><span class="plat-row"><span class="plat-name">{escape(title or it["name"].rstrip("*"))}</span>'
+                f'<span class="plat-price">{it["price"]} €</span></span><span class="plat-desc">{escape(it["desc"])}</span></span></a></li>')
+    plats = "\n        ".join([
+        plat("Hommos", "houmous", "Hommos nappé d'huile d'olive, persil et paprika"),
+        plat("Assiette du Domaine*", "brochettes", "Brochettes grillées", title="Assiette du Domaine"),
+        plat("Taboulé", "taboule", "Taboulé au persil frais et blé concassé"),
+        plat("Kébbé boulette", "kebbe", "Boulettes de kébbé dorées et menthe fraîche"),
+        plat("Knéfé", "knefe", "Knéfé au fromage fondu et éclats de pistache"),
+    ])
+    shares = [i for s in SECTIONS if s["id"] == "formules" for i in s["items"]]
+    share_boxes = "".join(
+        f'<div class="price-box"><span>Formule {escape(i["name"].rstrip("*").lower())}</span><strong>{i["price"]} €</strong></div>'
+        for i in shares)
+    midi_list = "".join(
+        f'<li><span class="duo-name">{escape(m["title"])} · {m["price"]} €</span><span class="duo-desc">{escape(", ".join(m["items"]))}</span></li>'
+        for m in LUNCH)
 
     html = head(
         "Le Domaine Libanais · Restaurant et traiteur à Santeny",
         "Restaurant et traiteur libanais à Santeny (94) : mezzes, grillades, chawarma et pâtisseries orientales. Sur place, à emporter ou en livraison. Du lundi au samedi.",
         BASE + "/",
         extra,
-    ) + "<body>\n" + header("home") + f"""
+    ) + '<body class="has-hero">\n' + header("home") + f"""
 <main id="contenu">
   <section class="hero" aria-labelledby="hero-titre">
     <div class="hero-media">{img("assets/img/site/salle.webp", "La salle du Domaine Libanais à Santeny : vitrine de mezzes, tables blanches et suspensions", 1379, 1400, eager=True)}</div>
     <div class="container hero-inner">
-      <p class="pill">Restaurant et traiteur libanais · Santeny</p>
+      <p class="hero-status"><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></p>
       <h1 id="hero-titre">Le Domaine Libanais</h1>
-      <p class="hero-lead">Mezzes, grillades et pâtisseries du Liban, préparés par un chef qui cuisine depuis plus de trente ans. Sur place, à emporter ou livrés chez vous.</p>
+      <p class="hero-lead">Le restaurant et traiteur libanais de Santeny. Mezzes, grillades et pâtisseries du Liban, sur place, à emporter ou livrés chez vous.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="carte.html">{icon("menu")}Voir la carte</a>
-        <a class="btn btn-outline-light" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+        <a class="btn btn-citron btn-tall" href="carte.html">{icon("menu")}<span>Voir la carte<small>Mezzes, grillades et douceurs</small></span></a>
+        <a class="btn btn-outline-light btn-tall" href="{SITE['phone_href']}">{icon("phone")}Commander au {SITE['phone']}</a>
       </div>
-    </div>
-  </section>
-
-  <div class="facts">
-    <ul class="container facts-list">
-      <li><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></li>
-      <li><span class="stars" aria-hidden="true">{STAR * 5}</span><span>4,8 sur plus de 200 avis Google</span></li>
-      <li>{icon("pin")}<span>13 rue du Rocher, centre commercial du Domaine</span></li>
-      <li>{icon("truck")}<span>Livraison dans 6 communes</span></li>
-    </ul>
-  </div>
-
-  <section class="block carte-block" id="signatures" aria-labelledby="index-titre">
-    <div class="container">
-      <div class="block-head block-head--split">
-        <div>
-          <h2 id="index-titre">La carte, rubrique par rubrique</h2>
-          <p>Près de 60 plats, du mezze au dessert, et une large part végétarienne.</p>
-        </div>
-        <a class="btn btn-ghost" href="{SITE['pdf']}" download>{icon("download")}Carte en PDF</a>
-      </div>
-      <ul class="bento">
-        {bento_html}
-      </ul>
-      <ul class="bento-more">
-        {more_html}
+      <ul class="hero-points">
+        <li>Sur place, à emporter ou livré</li>
+        <li>Parking du centre commercial</li>
+        <li>13 rue du Rocher, Santeny</li>
       </ul>
     </div>
   </section>
 
-  <section class="block story" id="maison" aria-labelledby="maison-titre">
-    <div class="container story-grid">
-      <figure class="story-photo">
-        {img("assets/img/site/batroun-port.webp", "Le vieux port de Batroun, sur la côte nord du Liban, au coucher du soleil", 960, 640)}
-        <blockquote class="story-quote">
-          <p>« Citronnade de Batroun, la citronnade de ma ville »</p>
-          <cite>Sur la carte, rubrique boissons</cite>
-        </blockquote>
-      </figure>
-      <div class="story-text">
-        <p class="pill">À Santeny depuis 2021</p>
-        <h2 id="maison-titre">Une cuisine du Liban</h2>
+  <section class="block" id="maison" aria-labelledby="maison-titre">
+    <div class="container lieu-grid">
+      <div class="lieu-photos">
+        <figure class="lieu-main">{img("assets/img/site/hero-mezzes.webp", "Table de mezzes libanais : hommos, taboulé, moutabal et pain", 960, 804)}</figure>
+        <figure class="lieu-small">{img("assets/img/site/batroun-port.webp", "Le vieux port de Batroun, sur la côte nord du Liban", 960, 640)}</figure>
+      </div>
+      <div class="lieu-text">
+        <h2 id="maison-titre">Une cuisine du Liban, à Santeny</h2>
         <p class="lead">Notre chef cuisine depuis plus de trente ans, d'abord au Liban puis en France, dans des maisons prestigieuses.</p>
-        <p>Sa carte mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger.</p>
-      </div>
-    </div>
-    <ul class="container stats">
-      <li><strong>30 ans</strong><span>de cuisine, au Liban puis en France</span></li>
-      <li><strong>2021</strong><span>ouverture au centre commercial du Domaine</span></li>
-      <li><strong>60 plats</strong><span>à la carte, du mezze au dessert</span></li>
-    </ul>
-  </section>
-
-  <section class="block room" aria-labelledby="salle-titre">
-    <div class="container room-grid">
-      <div class="room-photos">
-        <figure class="room-main">{img("assets/img/plats/mezzes.webp", "Assortiment de mezzes libanais : hommos, moutabal, taboulé et fatayer", 800, 600)}</figure>
-        <figure class="room-side">{img("assets/img/site/mouhallabieh-maison.webp", "Mouhallabieh maison aux éclats de pistache", 800, 1000)}</figure>
-        <div class="room-tiles" aria-hidden="true"></div>
-      </div>
-      <div class="room-text">
-        <p class="pill">Au centre commercial du Domaine</p>
-        <h2 id="salle-titre">Sur place, à emporter ou livré</h2>
-        <p>Une salle claire aux murs vert d'eau, des photos anciennes du Liban et la vitrine des mezzes au centre.</p>
-        <ul class="ways">
-          <li><a href="#infos"><span class="way-icon">{icon("utensils")}</span><span><strong>Sur place</strong>Salle et terrasse, du lundi au samedi</span></a></li>
-          <li><a href="{SITE['phone_href']}"><span class="way-icon">{icon("bag")}</span><span><strong>À emporter</strong>Commandez par téléphone, c'est prêt à votre arrivée</span></a></li>
-          <li><a href="#infos"><span class="way-icon">{icon("truck")}</span><span><strong>Livraison</strong>Santeny et cinq communes voisines</span></a></li>
+        <p>Sa carte mêle authenticité et originalité : mezzes à partager, brochettes marinées, chawarma rôti à la broche et pâtisseries à la fleur d'oranger. Jusqu'à la citronnade, celle de Batroun, « la citronnade de ma ville ».</p>
+        <ul class="feature-list">
+          <li>Mezzes à partager</li>
+          <li>Large choix végétarien</li>
+          <li>Vente à emporter</li>
+          <li>Livraison dans 6 communes</li>
+          <li>Traiteur pour vos événements</li>
+          <li>Titres-restaurant acceptés</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section class="block slate-block" id="formules" aria-labelledby="formules-titre">
+  <section class="block band" id="signatures" aria-labelledby="plats-titre">
     <div class="container">
       <div class="block-head">
+        <h2 id="plats-titre">Quelques plats de la carte</h2>
+        <a class="btn btn-citron" href="carte.html">{icon("menu")}Voir tous les plats</a>
+      </div>
+      <ul class="plats">
+        {plats}
+      </ul>
+    </div>
+  </section>
+
+  <section class="block band band--join" id="formules" aria-labelledby="formules-titre">
+    <div class="container duo-grid">
+      <div>
         <h2 id="formules-titre">Formules et menus du midi</h2>
-        <p>Les menus du midi sont servis du lundi au vendredi, hors jours fériés.</p>
+        <p class="lead">Des mezzes à partager à toute heure, et des menus complets le midi, du lundi au vendredi.</p>
+        <div class="price-boxes">{share_boxes}</div>
+        <ul class="duo-list">{midi_list}</ul>
+        <a class="link-citron" href="carte.html#formules">Voir les formules dans la carte</a>
       </div>
-      <div class="slate">
-        <div class="slate-col">
-          <h3>À partager</h3>
-          <ul>{share}</ul>
-        </div>
-        <div class="slate-col">
-          <h3>Le midi, en semaine</h3>
-          <ul>{midi}</ul>
-        </div>
-      </div>
-      <p class="slate-note"><a href="carte.html#formules">Voir le détail dans la carte</a></p>
+      <figure class="duo-photo">{img("assets/img/plats/mezzes-table.webp", "Plusieurs mezzes servis ensemble sur une table", 800, 600)}</figure>
     </div>
   </section>
 
-  <section class="block caterer" id="traiteur" aria-labelledby="traiteur-titre">
-    <div class="container caterer-grid">
-      <div class="caterer-text">
-        <p class="pill pill--light">Traiteur</p>
-        <h2 id="traiteur-titre">Vos événements, nos mezzes</h2>
+  <section class="block" aria-labelledby="photos-titre">
+    <div class="container">
+      <h2 id="photos-titre">La maison en photos</h2>
+      <ul class="gallery">
+        <li class="g-big"><figure>{img("assets/img/site/salle.webp", "La salle aux murs vert d'eau et la vitrine des mezzes", 1379, 1400)}<figcaption>La salle</figcaption></figure></li>
+        <li class="g-tall"><figure>{img("assets/img/plats/mezzes.webp", "Assortiment de mezzes libanais", 800, 600)}<figcaption>Les mezzes</figcaption></figure></li>
+        <li><figure>{img("assets/img/site/mouhallabieh-maison.webp", "Mouhallabieh maison aux éclats de pistache", 800, 1000)}<figcaption>Les desserts maison</figcaption></figure></li>
+        <li><figure>{img("assets/img/plats/chawarma.webp", "Chawarma rôti à la broche", 800, 600)}<figcaption>Le chawarma</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block band band--slim" id="traiteur" aria-labelledby="traiteur-titre">
+    <div class="container traiteur-grid">
+      <div>
+        <h2 id="traiteur-titre">Traiteur, buffets et événements</h2>
         <p class="lead">Anniversaire, repas de famille, fête d'entreprise ou buffet : nous composons avec vous un menu à votre goût, du plateau de mezzes au buffet complet.</p>
-        <p>Appelez-nous avec le nombre d'invités et la date, on s'occupe du reste.</p>
-        <div class="hero-actions">
-          <a class="btn btn-light" href="{SITE['phone_href']}">{icon("phone")}Appeler le traiteur</a>
-          <a class="btn btn-outline-light" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
-        </div>
+        <p>Appelez-nous ou écrivez-nous en précisant la date et le nombre d'invités.</p>
       </div>
-      <figure class="caterer-photo">{img("assets/img/plats/mezzes-table.webp", "Plusieurs mezzes servis ensemble sur une table", 800, 600)}</figure>
+      <div class="traiteur-actions">
+        <a class="btn btn-citron" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+        <a class="btn btn-outline-light" href="mailto:{SITE['email']}?subject=Demande%20traiteur">{icon("mail")}Demander un devis</a>
+      </div>
     </div>
   </section>
 
-  <section class="block faq" id="questions" aria-labelledby="faq-titre">
-    <div class="container faq-grid">
-      <div class="faq-head">
-        <h2 id="faq-titre">Questions fréquentes</h2>
-        <p>Une autre question ? Appelez-nous, on vous répond avec plaisir.</p>
-        <a class="btn btn-ghost" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
+  <section class="block" id="infos" aria-labelledby="infos-titre">
+    <div class="container">
+      <h2 id="infos-titre">Horaires, accès et contact</h2>
+      <div class="info-cards">
+        <div class="info-card">
+          <h3>Horaires</h3>
+          <p class="info-status"><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></p>
+          <table class="hours" data-hours>
+            <caption class="visually-hidden">Horaires d'ouverture</caption>
+            <tbody>
+              <tr data-day="1"><th scope="row">Lundi</th><td>11h-14h, 18h-22h</td></tr>
+              <tr data-day="2"><th scope="row">Mardi</th><td>11h-14h, 18h-22h</td></tr>
+              <tr data-day="3"><th scope="row">Mercredi</th><td>11h-14h, 18h-22h</td></tr>
+              <tr data-day="4"><th scope="row">Jeudi</th><td>11h-14h, 18h-22h</td></tr>
+              <tr data-day="5"><th scope="row">Vendredi</th><td>11h-14h, 18h-22h</td></tr>
+              <tr data-day="6"><th scope="row">Samedi</th><td>11h-14h, 18h-22h</td></tr>
+              <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="info-card">
+          <h3>Commandes</h3>
+          <ul class="contact-list">
+            <li><a href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a></li>
+            <li><a href="mailto:{SITE['email']}">{icon("mail")}<span>{SITE['email']}</span></a></li>
+            <li><a href="{SITE['maps']}" target="_blank" rel="noopener">{icon("pin")}<span>{SITE['street']}, {SITE['complement']}, {SITE['city']}</span></a></li>
+          </ul>
+          <p class="small">Sur place, à emporter ou en livraison : un appel suffit.</p>
+        </div>
+        <div class="info-card">
+          <h3>Livraison</h3>
+          <ul class="chip-list">
+            <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
+          </ul>
+          <h3>Sur place</h3>
+          <ul class="chip-list">
+            <li>Salle</li><li>À emporter</li><li>Parking</li><li>Titres-restaurant</li><li>Végétarien</li>
+          </ul>
+        </div>
       </div>
+
+      <h2 class="faq-title" id="questions">Questions pratiques</h2>
       <div class="faq-list">
-        <details open><summary>Êtes-vous ouverts le dimanche ?</summary><p>Non, le restaurant est fermé le dimanche. Il est ouvert du lundi au samedi, de 11h à 14h et de 18h à 22h.</p></details>
+        <details><summary>Êtes-vous ouverts le dimanche ?</summary><p>Non, le restaurant est fermé le dimanche. Il est ouvert du lundi au samedi, de 11h à 14h et de 18h à 22h.</p></details>
         <details><summary>Livrez-vous à domicile ?</summary><p>Oui, sur commande par téléphone au {SITE['phone']}, à Santeny, Marolles-en-Brie, Servon, Lésigny, Mandres-les-Roses et Villecresnes.</p></details>
         <details><summary>Peut-on commander à emporter ?</summary><p>Oui. Appelez le {SITE['phone']} et passez récupérer votre commande au 13 rue du Rocher, dans le centre commercial du Domaine, où vous pouvez vous garer.</p></details>
         <details><summary>Y a-t-il des plats végétariens ?</summary><p>Oui. Toutes les mezzes froides sont végétariennes, comme le falafel, les fatayer, le samboussek fromage et les rikakat, et un menu végétarien est proposé le midi à 16,5 €. La carte en ligne a un filtre « Végétarien ».</p></details>
         <details><summary>Combien coûte un repas ?</summary><p>Les mezzes vont de 2,5 à 6,5 €, les sandwichs commencent à 7 €, les assiettes à 9 €, les menus du midi à 12 € et la formule de mezzes pour deux coûte 35 €.</p></details>
         <details><summary>Faites-vous traiteur pour les événements ?</summary><p>Oui : anniversaires, repas de famille, fêtes d'entreprise et buffets. Appelez-nous avec le nombre d'invités et la date pour composer le menu.</p></details>
         <details><summary>Acceptez-vous les titres-restaurant ?</summary><p>Oui, les titres-restaurant sont acceptés.</p></details>
+        <details><summary>Où se garer ?</summary><p>Sur le parking du centre commercial du Domaine, juste devant le restaurant.</p></details>
+      </div>
+
+      <div class="map-card">
+        <div class="map-frame" data-map
+          data-src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739">
+          <div class="map-consent">
+            <h3>Plan d'accès</h3>
+            <p>Le plan est fourni par OpenStreetMap, un service externe qui recevra votre adresse IP. Rien n'est chargé tant que vous n'avez pas accepté.</p>
+            <div class="map-actions">
+              <button class="btn btn-citron" type="button" data-map-accept>{icon("pin")}Accepter et afficher le plan</button>
+              <a class="btn btn-outline-light" href="{SITE['maps']}" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+            </div>
+            <p class="small">{SITE['street']}, {SITE['complement']}, {SITE['city']}</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="block visit" id="infos" aria-labelledby="infos-titre">
-    <div class="container visit-grid">
-      <div class="visit-hours">
-        <h2 id="infos-titre">Horaires et accès</h2>
-        <p class="pill pill--status"><span class="status-dot" data-open-status aria-live="polite">Du lundi au samedi, 11h à 14h et 18h à 22h</span></p>
-        <table class="hours" data-hours>
-          <caption class="visually-hidden">Horaires d'ouverture</caption>
-          <tbody>
-            <tr data-day="1"><th scope="row">Lundi</th><td>11h à 14h, 18h à 22h</td></tr>
-            <tr data-day="2"><th scope="row">Mardi</th><td>11h à 14h, 18h à 22h</td></tr>
-            <tr data-day="3"><th scope="row">Mercredi</th><td>11h à 14h, 18h à 22h</td></tr>
-            <tr data-day="4"><th scope="row">Jeudi</th><td>11h à 14h, 18h à 22h</td></tr>
-            <tr data-day="5"><th scope="row">Vendredi</th><td>11h à 14h, 18h à 22h</td></tr>
-            <tr data-day="6"><th scope="row">Samedi</th><td>11h à 14h, 18h à 22h</td></tr>
-            <tr data-day="0"><th scope="row">Dimanche</th><td>Fermé</td></tr>
-          </tbody>
-        </table>
-        <p class="visit-note">Titres-restaurant acceptés. Parking du centre commercial.</p>
-      </div>
-      <div class="visit-side">
-        <div class="visit-card">
-          <h3>Nous trouver</h3>
-          <ul class="contact-list">
-            <li><a href="{SITE['maps']}" target="_blank" rel="noopener">{icon("pin")}<span>{SITE['street']}, {SITE['complement']}<br>{SITE['city']}</span></a></li>
-            <li><a href="{SITE['phone_href']}">{icon("phone")}<span>{SITE['phone']}</span></a></li>
-            <li><a href="mailto:{SITE['email']}">{icon("mail")}<span>{SITE['email']}</span></a></li>
-          </ul>
-          <div class="map-frame" data-map
-            data-src="https://www.openstreetmap.org/export/embed.html?bbox=2.5659%2C48.7234%2C2.5819%2C48.7314&amp;layer=mapnik&amp;marker=48.7274%2C2.5739">
-            <div class="map-consent">
-              <p><strong>Plan interactif</strong><br>Le plan est fourni par OpenStreetMap, un service externe qui recevra votre adresse IP. Il ne s'affiche qu'avec votre accord.</p>
-              <button class="btn btn-primary" type="button" data-map-accept>Accepter et afficher le plan</button>
-              <a class="map-link" href="{SITE['maps']}" target="_blank" rel="noopener">Ou ouvrir l'itinéraire dans Google Maps</a>
-            </div>
-          </div>
-        </div>
-        <div class="visit-card">
-          <h3>Livraison</h3>
-          <p>Commandez par téléphone, nous livrons à :</p>
-          <ul class="chip-list">
-            <li>Santeny</li><li>Marolles-en-Brie</li><li>Servon</li><li>Lésigny</li><li>Mandres-les-Roses</li><li>Villecresnes</li>
-          </ul>
-          <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
+  <section class="final-cta" aria-labelledby="cta-titre">
+    <div class="container">
+      <div class="final-cta-inner">
+        {img("assets/img/plats/brochettes.webp", "", 800, 600)}
+        <div class="final-cta-text">
+          <h2 id="cta-titre">Commandez au Domaine Libanais</h2>
+          <p>Un appel suffit, sur place, à emporter ou en livraison.</p>
+          <a class="btn btn-citron" href="{SITE['phone_href']}">{icon("phone")}{SITE['phone']}</a>
         </div>
       </div>
     </div>
@@ -608,9 +603,10 @@ def build_carte():
                 cards.append(f'<article class="{cls} reveal"{veg}><p class="when">Menu midi</p><h3>{m["title"]}</h3><ul>{lis}</ul>{price(m["price"])}</article>')
             body = f'<div class="lunch-grid">{"".join(cards)}</div><p class="note">*Servie avec deux accompagnements au choix. Accompagnement supplémentaire : 2,5 €.</p>'
             blocks.append(f"""<section class="menu-section no-veg-hide" id="{s["id"]}" aria-labelledby="{s["id"]}-t">
+      <div class="container"><div class="menu-head"><h2 id="{s["id"]}-t">{s["title"]}</h2>{intro}</div></div>
       <div class="container menu-grid">
-        <div class="menu-aside"><div class="menu-aside-inner"><h2 id="{s["id"]}-t">{s["title"]}</h2>{intro}
-          <figure class="menu-photo">{img("assets/img/plats/taouk.webp", "Brochettes de taouk", 800, 600)}</figure></div></div>
+        <div class="menu-aside"><div class="menu-aside-inner">
+          <figure class="menu-photo">{img("assets/img/plats/taouk.webp", "Brochettes de taouk", 800, 600)}<figcaption>Menu assiette taouk</figcaption></figure></div></div>
         <div class="menu-main">{body}</div>
       </div>
     </section>""")
@@ -622,7 +618,7 @@ def build_carte():
             fn, fim = s["featured"][0]
             folder = "site" if fim == "mouhallabieh-maison" else "plats"
             fw, fh = (800, 1000) if fim == "mouhallabieh-maison" else (720, 720) if fim == "fatayer" else (800, 600)
-            photo = f'<figure class="menu-photo">{img(f"assets/img/{folder}/{fim}.webp", fn.rstrip("*"), fw, fh)}</figure>'
+            photo = f'<figure class="menu-photo">{img(f"assets/img/{folder}/{fim}.webp", fn.rstrip("*"), fw, fh)}<figcaption>{escape(fn.rstrip("*"))}</figcaption></figure>'
 
         badge = s["id"] not in ("boissons", "bieres-alcools", "sauces")
         lis = "\n        ".join(menu_item(i, badge) for i in items)
@@ -636,8 +632,9 @@ def build_carte():
         note = f'<div class="callout">{icon("info")}<p>{s["note"]}</p></div>' if s.get("note") else ""
         cls = "menu-section" + ("" if has_veg else " no-veg")
         blocks.append(f"""<section class="{cls}" id="{s["id"]}" aria-labelledby="{s["id"]}-t">
+      <div class="container"><div class="menu-head"><h2 id="{s["id"]}-t">{s["title"]}</h2>{intro}<p class="menu-count">{len(items)} choix</p></div></div>
       <div class="container menu-grid">
-        <div class="menu-aside"><div class="menu-aside-inner"><h2 id="{s["id"]}-t">{s["title"]}</h2>{intro}<p class="menu-count">{len(items)} choix</p>{photo}</div></div>
+        <div class="menu-aside"><div class="menu-aside-inner">{photo}</div></div>
         <div class="menu-main">
           <ul class="menu-list">
           {lis}
@@ -653,9 +650,10 @@ def build_carte():
         "La carte du Domaine Libanais à Santeny : mezzes froides et chaudes, sandwichs, assiettes, grillades, menus midi, desserts orientaux et vins libanais.",
         BASE + "/carte.html",
         menu_jsonld(),
-    ) + '<body class="page-carte">\n' + header("carte") + f"""
+    ) + '<body class="page-carte has-hero">\n' + header("carte") + f"""
 <main id="contenu">
   <section class="menu-hero">
+    <div class="menu-hero-media">{img("assets/img/site/hero-mezzes.webp", "", 960, 804, eager=True)}</div>
     <div class="container menu-hero-grid">
       <div>
         <p class="kicker">Restaurant libanais à Santeny</p>
@@ -663,8 +661,8 @@ def build_carte():
         <p>Une carte évolutive qui mêle authenticité et originalité. Sur place, à emporter ou en livraison. Prix nets en euros.</p>
       </div>
       <div class="menu-hero-actions">
-        <a class="btn btn-ghost" href="{SITE['pdf']}" download>{icon("download")}Télécharger en PDF</a>
-        <a class="btn btn-primary" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
+        <a class="btn btn-citron" href="{SITE['phone_href']}">{icon("phone")}Commander</a>
+        <a class="btn btn-outline-light" href="{SITE['pdf']}" download>{icon("download")}Carte en PDF</a>
       </div>
     </div>
   </section>
